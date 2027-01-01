@@ -29,12 +29,6 @@
    "07:00"
   ],
   "fest": {
-   "2027-01-06": [
-    [
-     "00:00",
-     "24:00"
-    ]
-   ],
    "2027-02-02": [
     [
      "00:00",
@@ -50,12 +44,6 @@
   },
   "phases": [
    {
-    "id": "bc",
-    "from": "2027-01-29",
-    "to": "2027-02-02",
-    "mode": "weniger"
-   },
-   {
     "id": "physio",
     "from": "2027-04-05",
     "to": "2027-04-09",
@@ -65,16 +53,18 @@
   "stufen": [
    {
     "ab": "2027-01-04",
-    "hours": 2.5,
+    "hours": 3,
+    "kraftMin": 40,
     "n": {
      "rad": 2,
-     "lauf": 1,
+     "lauf": 2,
      "kraft": 2
     }
    },
    {
     "ab": "2027-02-01",
     "hours": 3.25,
+    "kraftMin": 50,
     "n": {
      "rad": 2,
      "lauf": 2,
@@ -84,6 +74,7 @@
    {
     "ab": "2027-03-01",
     "hours": 4,
+    "kraftMin": 50,
     "n": {
      "rad": 2,
      "lauf": 2,
@@ -93,6 +84,7 @@
    {
     "ab": "2027-03-29",
     "hours": 4.5,
+    "kraftMin": 50,
     "n": {
      "rad": 2,
      "lauf": 2,
@@ -127,38 +119,15 @@
   },
   "2027-01-04": {
    "m": "2027-01-04",
-   "key": "ifgyuk1xbsaey",
+   "key": "",
    "type": "aufbau",
    "ph": 0,
    "i": 0,
+   "notes": [],
    "s": [
     {
-     "id": "2027-01-04-c604",
-     "sp": "rad",
-     "kind": "r_lang",
-     "L": 0,
-     "d": "2027-01-04",
-     "t": "18:00",
-     "min": 60,
-     "lock": 1,
-     "ownT": 1,
-     "weg": 1
-    },
-    {
-     "id": "2027-01-04-lauf_q",
-     "role": "lauf_q",
-     "sp": "lauf",
-     "kind": "l_locker",
-     "L": 0,
-     "d": "2027-01-05",
-     "t": "10:00",
-     "min": 40,
-     "lock": 1,
-     "ownT": 1,
-     "weg": 1
-    },
-    {
-     "id": "2027-01-04-c705",
+     "id": "2027-01-04-rad_q-j",
+     "role": "rad_q",
      "sp": "rad",
      "kind": "r_lang",
      "L": 0,
@@ -169,34 +138,34 @@
      "ownT": 1
     },
     {
-     "id": "2027-01-04-kraft1",
+     "id": "2027-01-04-lauf_q-j",
+     "role": "lauf_q",
+     "sp": "lauf",
+     "kind": "l_locker",
+     "L": 0,
+     "d": "2027-01-06",
+     "t": "10:00",
+     "min": 30,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-01-04-kraft1-j",
      "role": "kraft1",
      "sp": "kraft",
      "kind": "k_a",
      "L": 0,
      "d": "2027-01-07",
      "t": "07:00",
-     "min": 45,
+     "min": 40,
      "lock": 1,
      "ownT": 1,
      "ph": 0,
      "i": 0
     },
     {
-     "id": "2027-01-04-rad_q",
-     "role": "rad_q",
-     "sp": "rad",
-     "kind": "r_ss",
-     "L": 0,
-     "d": "2027-01-08",
-     "t": "18:30",
-     "min": 60,
-     "lock": 1,
-     "ownT": 1,
-     "weg": 1
-    },
-    {
-     "id": "2027-01-04-c808",
+     "id": "2027-01-04-lauf_lang-j",
+     "role": "lauf_lang",
      "sp": "lauf",
      "kind": "l_locker",
      "L": 0,
@@ -207,21 +176,21 @@
      "ownT": 1
     },
     {
-     "id": "2027-01-04-kraft2",
+     "id": "2027-01-04-kraft2-j",
      "role": "kraft2",
      "sp": "kraft",
      "kind": "k_b",
      "L": 0,
      "d": "2027-01-09",
      "t": "08:00",
-     "min": 45,
+     "min": 40,
      "lock": 1,
      "ownT": 1,
      "ph": 0,
      "i": 0
     },
     {
-     "id": "2027-01-04-rad_lang",
+     "id": "2027-01-04-rad_lang-j",
      "role": "rad_lang",
      "sp": "rad",
      "kind": "r_lang",
@@ -231,138 +200,352 @@
      "min": 75,
      "lock": 1,
      "ownT": 1
-    },
-    {
-     "id": "2027-01-04-lauf_lang",
-     "role": "lauf_lang",
-     "sp": "lauf",
-     "kind": "l_lang",
-     "L": 0,
-     "d": "2027-01-10",
-     "t": "07:00",
-     "min": 50,
-     "lock": 1,
-     "ownT": 1,
-     "weg": 1
     }
-   ],
-   "notes": []
+   ]
   },
   "2027-01-11": {
    "m": "2027-01-11",
-   "key": "8gnoc71uqd48b",
+   "key": "",
    "type": "aufbau",
    "ph": 0,
    "i": 1,
+   "notes": [],
    "s": [
     {
-     "id": "2027-01-11-rad_q",
-     "role": "rad_q",
-     "sp": "rad",
-     "kind": "r_ss",
-     "L": 1,
-     "d": "2027-01-11",
-     "t": "07:00",
-     "min": 45
-    },
-    {
-     "id": "2027-01-11-kraft1",
+     "id": "2027-01-11-kraft1-j",
      "role": "kraft1",
      "sp": "kraft",
      "kind": "k_a",
      "L": 0,
-     "d": "2027-01-12",
+     "d": "2027-01-11",
      "t": "07:00",
-     "min": 45,
+     "min": 40,
+     "lock": 1,
+     "ownT": 1,
      "ph": 0,
      "i": 1
     },
     {
-     "id": "2027-01-11-lauf_q",
+     "id": "2027-01-11-lauf_q-j",
      "role": "lauf_q",
      "sp": "lauf",
-     "kind": "l_huegel",
-     "L": 1,
-     "d": "2027-01-13",
+     "kind": "l_locker",
+     "L": 0,
+     "d": "2027-01-12",
      "t": "07:00",
-     "min": 35
+     "min": 35,
+     "lock": 1,
+     "ownT": 1
     },
     {
-     "id": "2027-01-11-kraft2",
+     "id": "2027-01-11-kraft2-j",
      "role": "kraft2",
      "sp": "kraft",
      "kind": "k_b",
      "L": 0,
-     "d": "2027-01-14",
+     "d": "2027-01-13",
      "t": "07:00",
-     "min": 45,
+     "min": 40,
+     "lock": 1,
+     "ownT": 1,
      "ph": 0,
      "i": 1
     },
     {
-     "id": "2027-01-11-rad_lang",
+     "id": "2027-01-11-rad_q-j",
+     "role": "rad_q",
+     "sp": "rad",
+     "kind": "r_ss",
+     "L": 0,
+     "d": "2027-01-15",
+     "t": "07:00",
+     "min": 45,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-01-11-lauf_lang-j",
+     "role": "lauf_lang",
+     "sp": "lauf",
+     "kind": "l_lang",
+     "L": 0,
+     "d": "2027-01-16",
+     "t": "07:00",
+     "min": 40,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-01-11-rad_lang-j",
      "role": "rad_lang",
      "sp": "rad",
      "kind": "r_lang",
-     "L": 1,
-     "d": "2027-01-16",
+     "L": 0,
+     "d": "2027-01-17",
      "t": "07:00",
-     "min": 70
+     "min": 75,
+     "lock": 1,
+     "ownT": 1
     }
-   ],
-   "notes": []
+   ]
   },
   "2027-01-18": {
    "m": "2027-01-18",
-   "key": "exq8wq9ow3ru",
-   "type": "entlastung",
+   "key": "",
+   "type": "aufbau",
    "ph": 0,
-   "i": 3,
+   "i": 2,
+   "notes": [],
    "s": [
     {
-     "id": "2027-01-18-rad_q",
-     "role": "rad_q",
-     "sp": "rad",
-     "kind": "r_locker",
-     "L": 0,
-     "d": "2027-01-18",
-     "t": "19:45",
-     "min": 30
-    },
-    {
-     "id": "2027-01-18-kraft1",
+     "id": "2027-01-18-kraft1-j",
      "role": "kraft1",
      "sp": "kraft",
      "kind": "k_a",
      "L": 0,
-     "d": "2027-01-19",
+     "d": "2027-01-18",
      "t": "19:45",
-     "min": 30,
+     "min": 40,
+     "lock": 1,
+     "ownT": 1,
      "ph": 0,
-     "i": 3
+     "i": 2
     },
     {
-     "id": "2027-01-18-lauf_q",
+     "id": "2027-01-18-lauf_q-j",
      "role": "lauf_q",
      "sp": "lauf",
-     "kind": "l_steig",
+     "kind": "l_locker",
+     "L": 0,
+     "d": "2027-01-19",
+     "t": "19:45",
+     "min": 35,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-01-18-kraft2-j",
+     "role": "kraft2",
+     "sp": "kraft",
+     "kind": "k_b",
      "L": 0,
      "d": "2027-01-20",
      "t": "19:45",
-     "min": 30
+     "min": 40,
+     "lock": 1,
+     "ownT": 1,
+     "ph": 0,
+     "i": 2
     },
     {
-     "id": "2027-01-18-rad_lang",
+     "id": "2027-01-18-rad_q-j",
+     "role": "rad_q",
+     "sp": "rad",
+     "kind": "r_ss",
+     "L": 0,
+     "d": "2027-01-21",
+     "t": "19:45",
+     "min": 45,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-01-18-lauf_lang-j",
+     "role": "lauf_lang",
+     "sp": "lauf",
+     "kind": "l_lang",
+     "L": 0,
+     "d": "2027-01-23",
+     "t": "07:00",
+     "min": 45,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-01-18-rad_lang-j",
      "role": "rad_lang",
      "sp": "rad",
      "kind": "r_lang",
      "L": 0,
-     "d": "2027-01-23",
+     "d": "2027-01-24",
      "t": "07:00",
-     "min": 45
+     "min": 80,
+     "lock": 1,
+     "ownT": 1
     }
-   ],
-   "notes": []
+   ]
+  },
+  "2027-01-25": {
+   "m": "2027-01-25",
+   "key": "",
+   "type": "entlastung",
+   "ph": 0,
+   "i": 3,
+   "notes": [],
+   "s": [
+    {
+     "id": "2027-01-25-rad_q-j",
+     "role": "rad_q",
+     "sp": "rad",
+     "kind": "r_locker",
+     "L": 0,
+     "d": "2027-01-25",
+     "t": "19:45",
+     "min": 30,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-01-25-kraft1-j",
+     "role": "kraft1",
+     "sp": "kraft",
+     "kind": "k_a",
+     "L": 0,
+     "d": "2027-01-26",
+     "t": "19:45",
+     "min": 35,
+     "lock": 1,
+     "ownT": 1,
+     "ph": 0,
+     "i": 3
+    },
+    {
+     "id": "2027-01-25-lauf_q-j",
+     "role": "lauf_q",
+     "sp": "lauf",
+     "kind": "l_locker",
+     "L": 0,
+     "d": "2027-01-28",
+     "t": "16:00",
+     "min": 35,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-01-25-kraft2-j",
+     "role": "kraft2",
+     "sp": "kraft",
+     "kind": "k_b",
+     "L": 0,
+     "d": "2027-01-29",
+     "t": "16:00",
+     "min": 35,
+     "lock": 1,
+     "ownT": 1,
+     "ph": 0,
+     "i": 3
+    },
+    {
+     "id": "2027-01-25-rad_lang-j",
+     "role": "rad_lang",
+     "sp": "rad",
+     "kind": "r_lang",
+     "L": 0,
+     "d": "2027-01-30",
+     "t": "16:00",
+     "min": 60,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-01-25-lauf_lang-j",
+     "role": "lauf_lang",
+     "sp": "lauf",
+     "kind": "l_locker",
+     "L": 0,
+     "d": "2027-01-31",
+     "t": "16:00",
+     "min": 30,
+     "lock": 1,
+     "ownT": 1
+    }
+   ]
+  },
+  "2027-02-01": {
+   "m": "2027-02-01",
+   "key": "",
+   "type": "aufbau",
+   "ph": 1,
+   "i": 0,
+   "notes": [],
+   "s": [
+    {
+     "id": "2027-02-01-rad_q-j",
+     "role": "rad_q",
+     "sp": "rad",
+     "kind": "r_locker",
+     "L": 0,
+     "d": "2027-02-01",
+     "t": "16:00",
+     "min": 30,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-02-01-kraft1-j",
+     "role": "kraft1",
+     "sp": "kraft",
+     "kind": "k_b",
+     "L": 0,
+     "d": "2027-02-03",
+     "t": "07:00",
+     "min": 40,
+     "lock": 1,
+     "ownT": 1,
+     "ph": 1,
+     "i": 0
+    },
+    {
+     "id": "2027-02-01-lauf_q-j",
+     "role": "lauf_q",
+     "sp": "lauf",
+     "kind": "l_locker",
+     "L": 0,
+     "d": "2027-02-04",
+     "t": "07:00",
+     "min": 35,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-02-01-kraft2-j",
+     "role": "kraft2",
+     "sp": "kraft",
+     "kind": "k_a",
+     "L": 0,
+     "d": "2027-02-05",
+     "t": "07:00",
+     "min": 40,
+     "lock": 1,
+     "ownT": 1,
+     "ph": 1,
+     "i": 0
+    },
+    {
+     "id": "2027-02-01-lauf_lang-j",
+     "role": "lauf_lang",
+     "sp": "lauf",
+     "kind": "l_lang",
+     "L": 0,
+     "d": "2027-02-06",
+     "t": "07:00",
+     "min": 40,
+     "lock": 1,
+     "ownT": 1
+    },
+    {
+     "id": "2027-02-01-rad_lang-j",
+     "role": "rad_lang",
+     "sp": "rad",
+     "kind": "r_lang",
+     "L": 0,
+     "d": "2027-02-07",
+     "t": "07:00",
+     "min": 70,
+     "lock": 1,
+     "ownT": 1
+    }
+   ]
   }
  }
 }
