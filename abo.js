@@ -10,9 +10,9 @@ function rechne(stand, texte, heute) {
   for (const m in W) for (const s of W[m].s) if (s.neu) { if (trifft(s)) s.duldet = 1; delete s.neu; }
   for (const m in W) { const alt = geduldet(W[m]).map(id => W[m].s.find(s => s.id === id)); W[m].s = W[m].s.filter(s => !s.duldet); const n = T.ausweichen({ [m]: W[m] }, null, S, heute)[m]; if (n) W[m] = n; W[m].s.push(...alt); W[m].s.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); }
   const P = T.plan(S, W, heute, 4), m0 = T.monday(heute), ende = [T.add(m0, 20), S.kalenderBis || '9'].sort()[0], wochen = {};
-  for (const m in W) if (m >= T.add(m0, -56)) wochen[m] = W[m]; // auch weiter vorn schon Festgelegtes behalten
+  for (const m in W) wochen[m] = W[m]; // Vergangenes bleibt für immer, auch weiter vorn schon Festgelegtes behalten
   for (const m in P) wochen[m] = P[m];
-  const l = Object.keys(wochen).sort().flatMap(m => wochen[m].s).filter(s => !s.weg && !s.extra && s.st !== 'miss' && s.d >= T.add(m0, -28) && s.d <= ende && (s.d >= S.since || s.test));
+  const l = Object.keys(wochen).sort().flatMap(m => wochen[m].s).filter(s => !s.weg && (s.d <= ende || s.st === 'done') && (s.d >= S.since || s.test)) // alles Vergangene bleibt stehen, mit oder ohne Haken; Spontanes kommt dazu;
   const ics = X.ics(l, S).replace('BEGIN:VEVENT', 'X-PUBLISHED-TTL:PT1H\r\nREFRESH-INTERVAL;VALUE=DURATION:PT1H\r\nBEGIN:VEVENT').replace(/DTSTAMP:[^\r\n]*/g, 'DTSTAMP:20270101T000000Z');
   return { stand: { einstellung: stand.einstellung, wochen }, ics, liste: l };
 }

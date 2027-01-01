@@ -31,7 +31,7 @@ function zeilen(s, S) { // lesbare Schrittliste
   const f = T.full(s, S), one = x => x.k === 'ex' ? `${T.EX[x.key].n}: ${exText(x)}` : x.k === 'rest' ? `${dauer(x.s)} Pause` : [dauer(x.s), x.t, zielText(x, s.sp, S)].filter(Boolean).join(' · ');
   return f.st.map(x => x.x ? x.st[0].k === 'ex' ? `${x.x}× ${one(x.st[0])}, ${dauer(x.st[1].s)} Pause` : `${x.x}× (${x.st.map(one).join(' / ')})` : one(x));
 }
-const titel = (s, S) => { if (s.st === 'done') return '✓ ' + titel({ ...s, st: 0 }, S); if (s.test) return 'TEST: ' + titel({ ...s, test: 0 }, S); const t = T.full(s, S).title; return s.sp === 'lauf' && /lauf/i.test(t) ? t : `${SPORT[s.sp]}: ${t}`; };
+const titel = (s, S) => { if (s.extra) return `✓ ${SPORT[s.sp]}, ${s.min} min (spontan)`; if (s.st === 'done') return '✓ ' + titel({ ...s, st: 0 }, S); if (s.test) return 'TEST: ' + titel({ ...s, test: 0 }, S); const t = T.full(s, S).title; return s.sp === 'lauf' && /lauf/i.test(t) ? t : `${SPORT[s.sp]}: ${t}`; };
 
 /* ---------- Garmin Connect (JSON) ---------- */
 const GS = { rad: { sportTypeId: 2, sportTypeKey: 'cycling', displayOrder: 2 }, lauf: { sportTypeId: 1, sportTypeKey: 'running', displayOrder: 1 }, kraft: { sportTypeId: 5, sportTypeKey: 'strength_training', displayOrder: 5 } };
@@ -144,6 +144,7 @@ function ics(list, S, now) {
   const n = now || new Date(), st = `${n.getUTCFullYear()}${T.p2(n.getUTCMonth() + 1)}${T.p2(n.getUTCDate())}T${T.p2(n.getUTCHours())}${T.p2(n.getUTCMinutes())}${T.p2(n.getUTCSeconds())}Z`, seq = Math.floor(n.getTime() / 6e4) - 28e6;
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Trainingsplan//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Training'];
   for (const s of list) {
+    if (s.extra) { const d = x => x.replace(/-/g, ''); L.push('BEGIN:VEVENT', `UID:${hash(s.id)}@trainingsplan`, `DTSTAMP:${st}`, `SEQUENCE:${Math.max(0, seq)}`, `DTSTART;VALUE=DATE:${d(s.d)}`, `DTEND;VALUE=DATE:${d(T.add(s.d, 1))}`, 'TRANSP:TRANSPARENT', `SUMMARY:${esc(titel(s, S))}`, 'END:VEVENT'); continue; } // ganztägig, Uhrzeit wird nicht veröffentlicht
     const e = termin(s, S);
     L.push('BEGIN:VEVENT', `UID:${e.id}@trainingsplan`, `DTSTAMP:${st}`, `SEQUENCE:${Math.max(0, seq)}`, `DTSTART:${zeit(e.d, e.t)}`, `DTEND:${zeit(e.ed, e.et)}`, `SUMMARY:${esc(e.titel)}`, `DESCRIPTION:${esc(e.text)}`, `URL:trainingsplan:${encodeURIComponent(e.id)}`);
     if (e.alarm) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `TRIGGER:-PT${e.alarm}M`, `DESCRIPTION:${esc(e.titel)}`, 'END:VALARM');
