@@ -232,18 +232,19 @@ function fenster(S, d) { // null = Kalender unbekannt, sonst {t: Startzeit, min,
   const F = S.fenster || DEF.fenster, b = (K.d[d] || []).map(([a, z]) => [hm(a), hm(z)]).sort((x, y) => x[0] - y[0]);
   const q = b.filter(x => x[0] < hm(F.abend[1])), voll = q.length > 0 && Math.max(...q.map(x => x[1])) - q[0][0] >= 600 && q.reduce((s, x) => s + x[1] - x[0], 0) >= 480, // ab 10 Stunden unterwegs
     frei = (a, z) => !b.some(x => x[0] < z && x[1] > a);
-  const a = hm(F.frueh[0]), z = Math.min(hm(F.frueh[1]), ...b.filter(x => x[0] > a).map(x => x[0] - 75)); // 75 min Luft bis zum ersten Termin
-  if (z - a >= 60 && frei(a, z)) return { t: F.frueh[0], min: z - a, voll };
-  const von = Math.max(hm(F.abend[0]), ...b.filter(x => x[0] < hm(F.abend[1])).map(x => x[1] + 45)), end = hm(F.abend[1]); // 45 min Luft nach dem letzten
-  return end - von >= 45 ? { t: mh(von), min: end - von, voll } : { t: null, min: 0, voll };
+  const end = hm(F.abend[1]), nach = q.length ? Math.max(...q.map(x => x[1])) + 45 : 0; // nach der Uni, mit 45 min Luft für den Heimweg
+  if (q.length && end - nach >= 45) return { t: mh(nach), min: end - nach, voll };
+  const a = hm(F.frueh[0]), z = Math.min(hm(F.frueh[1]), ...b.filter(x => x[0] > a).map(x => x[0] - 75)); // sonst morgens, 75 min Luft bis zum ersten Termin
+  if (z - a >= 45 && frei(a, z)) return { t: F.frueh[0], min: z - a, voll };
+  return { t: null, min: 0, voll };
 }
 
-/* Krafttraining liegt an Uni-Tagen direkt am Termin, weil es dann ins Uni-Gym geht: davor, sonst gleich danach */
+/* Krafttraining liegt an Uni-Tagen direkt am Termin, weil es dann ins Uni-Gym geht: gleich danach, sonst davor */
 function uniZeit(S, d, min) {
   const K = S.termine; if (!K || d < K.von || d > K.bis) return null;
   const b = (K.d[d] || []).filter(x => x[1] !== '24:00').map(([a, z]) => [hm(a), hm(z)]).sort((x, y) => x[0] - y[0]); if (!b.length) return null;
-  const v = Math.floor((b[0][0] - 35 - min) / 15) * 15; if (v >= 450) return mh(v); // 35 min zum Duschen und Hingehen
-  const n = Math.max(...b.map(x => x[1])) + 15; return n + min <= 1305 ? mh(n) : null;
+  const n = Math.max(...b.map(x => x[1])) + 15; if (n + min <= 1305) return mh(n);
+  const v = Math.floor((b[0][0] - 35 - min) / 15) * 15; return v >= 450 ? mh(v) : null; // 35 min zum Duschen und Hingehen
 }
 
 /* Neue Termine: festgelegte Einheiten, die jetzt mit einem Termin kollidieren, wieder freigeben (Versionen davor lagen dort ohne Kollision) */
