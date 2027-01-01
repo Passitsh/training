@@ -238,6 +238,14 @@ function fenster(S, d) { // null = Kalender unbekannt, sonst {t: Startzeit, min,
   return end - von >= 45 ? { t: mh(von), min: end - von, voll } : { t: null, min: 0, voll };
 }
 
+/* Krafttraining liegt an Uni-Tagen direkt am Termin, weil es dann ins Uni-Gym geht: davor, sonst gleich danach */
+function uniZeit(S, d, min) {
+  const K = S.termine; if (!K || d < K.von || d > K.bis) return null;
+  const b = (K.d[d] || []).filter(x => x[1] !== '24:00').map(([a, z]) => [hm(a), hm(z)]).sort((x, y) => x[0] - y[0]); if (!b.length) return null;
+  const v = Math.floor((b[0][0] - 35 - min) / 15) * 15; if (v >= 450) return mh(v); // 35 min zum Duschen und Hingehen
+  const n = Math.max(...b.map(x => x[1])) + 15; return n + min <= 1305 ? mh(n) : null;
+}
+
 /* Neue Termine: festgelegte Einheiten, die jetzt mit einem Termin kollidieren, wieder freigeben (Versionen davor lagen dort ohne Kollision) */
 const trifft = (T, s) => { const a = hm(s.t || '00:00'), z = a + s.min; return ((T && T.d || {})[s.d] || []).some(([x, y]) => hm(x) < z && hm(y) > a); };
 function ausweichen(weeks, alt, S, today) { // S hat schon die neuen Termine; gibt geänderte Wochen zurück
@@ -368,7 +376,7 @@ function place(roles, cap, fixed, first, ctx) {
     const r = order[n];
     for (let d = first; d < 7; d++) {
       if (free[d] < r.lo) continue;
-      let c = cost + Math.max(0, r.want - free[d]) * .2 + (r.long ? (d >= 5 ? 0 : 1.5) : 0) + d * .01 + (pref[r.role] != null && pref[r.role] !== d ? 4 : 0) + (ctx.voll && ctx.voll[d] ? r.hard >= .6 && r.sp !== 'kraft' ? 14 : r.long ? 10 : 1 : 0);
+      let c = cost + Math.max(0, r.want - free[d]) * .2 + (r.long ? (d >= 5 ? 0 : 1.5) : 0) + d * .01 + (pref[r.role] != null && pref[r.role] !== d ? 4 : 0) + (r.sp === 'kraft' && ctx.uni && ctx.uni.some(x => x) && !ctx.uni[d] ? 5 : 0) + (ctx.voll && ctx.voll[d] ? r.hard >= .6 && r.sp !== 'kraft' ? 14 : r.long ? 10 : 1 : 0);
       for (let e = d - 2; e <= d + 2; e++) for (const o of at(e)) c += e <= d ? pair(o, r, d - e) : pair(r, o, e - d);
       if (c >= bc) continue;
       const use = Math.min(free[d], r.want); day[d].push(r); free[d] -= use; pos[n] = d;
@@ -420,7 +428,7 @@ function planWeek(S, weeks, m, today) {
   if (redDays) roles = roles.slice(0, Math.max(1, Math.round(template(S, meta).length * (1 - redDays * .05)) - keep.filter(x => !x.extra).length));
   const fx = keep.filter(x => !x.weg && x.st !== 'miss').map(x => ({ d: diff(m, x.d), sp: x.sp, kind: x.kind, hard: KIND[x.kind].hard, long: /lang/.test(x.role || ''), min: x.min }));
   let pos = null, drop = [];
-  while (roles.length && !(pos = place(roles.map(r => spec(r, S, meta, ad.adj, ad.f, m)), cap, fx, first, { pref: mu.pref, pre: meta.type === 'einstieg' ? [] : mu.pre, post: mu.post, voll }))) drop.push(roles.pop());
+  while (roles.length && !(pos = place(roles.map(r => spec(r, S, meta, ad.adj, ad.f, m)), cap, fx, first, { pref: mu.pref, pre: meta.type === 'einstieg' ? [] : mu.pre, post: mu.post, voll, uni: [...Array(7).keys()].map(k => !!uniZeit(S, add(m, k), 45)) }))) drop.push(roles.pop());
   if (drop.length && first === 0 && !redDays) notes.push(`Passt nicht in deine freien Zeiten: ${drop.map(r => ({ rad: 'eine Radeinheit', lauf: 'ein Lauf', kraft: 'einmal Kraft' })[ROLE[r].sp]).join(', ')}.`);
   const left = cap.slice();
   for (const x of pos || []) { x.min = Math.min(x.r.want, left[x.d]); left[x.d] -= x.min; } // gleiche Reihenfolge wie beim Verteilen
@@ -437,7 +445,7 @@ function planWeek(S, weeks, m, today) {
 /* Zwei Einheiten am selben Tag hintereinander legen */
 function stack(list, S) {
   const by = {}; for (const s of list) if (!s.weg && !s.extra) (by[s.d] = by[s.d] || []).push(s);
-  for (const d in by) { let t = null; for (const s of by[d]) { if (s.st || s.ownT) { continue; } const fw = fenster(S, d), b = fw && fw.t || S.times[dow(d)] || '18:00'; s.t = t == null ? b : t; const [h, mi] = s.t.split(':').map(Number), e = h * 60 + mi + s.min + 15; t = `${p2(Math.min(23, Math.floor(e / 60)))}:${p2(r5(e % 60) % 60)}`; } }
+  for (const d in by) { let t = null; for (const s of by[d]) { if (s.st || s.ownT) { continue; } const u = s.sp === 'kraft' && uniZeit(S, d, s.min); if (u) { s.t = u; continue; } const fw = fenster(S, d), b = fw && fw.t || S.times[dow(d)] || '18:00'; s.t = t == null ? b : t; const [h, mi] = s.t.split(':').map(Number), e = h * 60 + mi + s.min + 15; t = `${p2(Math.min(23, Math.floor(e / 60)))}:${p2(r5(e % 60) % 60)}`; } }
   list.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : (a.t || '') < (b.t || '') ? -1 : 1);
 }
 
@@ -483,7 +491,7 @@ function match(weeks, acts) { // verändert Kopien, gibt geänderte Wochen zurü
   return ch;
 }
 
-const api = { pd, fd, add, dow, monday, diff, kw, r5, clamp, p2, DEF, withDef, firstMonday, BLOCK, KIND, KINDS_OF, TYPE, EX, SPLIT, VAR, routine, LMAX, build, buildKraft, full, flat, secs, load, indoor, phaseOn, weekMeta, review, adapt, planWeek, muster, fenster, ausweichen, plan, stack, replace, match, sportOf, isHard, fmtMin };
+const api = { pd, fd, add, dow, monday, diff, kw, r5, clamp, p2, DEF, withDef, firstMonday, BLOCK, KIND, KINDS_OF, TYPE, EX, SPLIT, VAR, routine, LMAX, build, buildKraft, full, flat, secs, load, indoor, phaseOn, weekMeta, review, adapt, planWeek, muster, fenster, uniZeit, ausweichen, plan, stack, replace, match, sportOf, isHard, fmtMin };
 g.TP = Object.assign(g.TP || {}, api);
 if (typeof module !== 'undefined') module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
