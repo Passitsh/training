@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 BEGIN:VEVENT
 UID:2027-01-04-c705@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980047
+SEQUENCE:1980050
 DTSTART:20270105T180000
 DTEND:20270105T190000
 SUMMARY:Rad: Lange Grundlage
@@ -27,9 +27,9 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-kraft1@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980047
+SEQUENCE:1980050
 DTSTART:20270107T070000
-DTEND:20270107T074500
+DTEND:20270107T074000
 SUMMARY:Kraft: Oberkörper
 DESCRIPTION:Gewicht so wählen\, dass am Satzende noch 3 saubere Wiederho
  lungen gingen.\nDrücken\, Ziehen und Rumpf. Die Beine bleiben frisch f
@@ -37,8 +37,7 @@ DESCRIPTION:Gewicht so wählen\, dass am Satzende noch 3 saubere Wiederho
  e Aufwärmsätze\n• 3× Bankdrücken: 10 Wdh.\, 1:30 min Pause\n• 3
  × Rudern am Kabel: 10 Wdh.\, 1:30 min Pause\n• 3× Schulterdrücken (
  Kurzhanteln): 10 Wdh.\, 1:30 min Pause\n• 3× Latzug: 10 Wdh.\, 1:30 m
- in Pause\n• 3× Face Pulls: 12 Wdh.\, 1 min Pause\n• 3× Seitstütz:
-  30 s je Seite\, 1 min Pause
+ in Pause\n• 3× Face Pulls: 12 Wdh.\, 1 min Pause
 URL:trainingsplan:2027-01-04-kraft1
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -49,7 +48,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-c808@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980047
+SEQUENCE:1980050
 DTSTART:20270108T183000
 DTEND:20270108T190500
 SUMMARY:Lockerer Lauf
@@ -66,9 +65,9 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-kraft2@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980047
+SEQUENCE:1980050
 DTSTART:20270109T080000
-DTEND:20270109T084500
+DTEND:20270109T084000
 SUMMARY:Kraft: Beine
 DESCRIPTION:Gewicht so wählen\, dass am Satzende noch 3 saubere Wiederho
  lungen gingen.\nKniebeuge\, Hüftstreckung\, einbeinige Stabilität. Sch
@@ -88,7 +87,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-rad_lang@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980047
+SEQUENCE:1980050
 DTSTART:20270110T070000
 DTEND:20270110T081500
 SUMMARY:Rad: Lange Grundlage
@@ -104,30 +103,11 @@ DESCRIPTION:Rad: Lange Grundlage
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-11-rad_q@trainingsplan
-DTSTAMP:20270101T000000Z
-SEQUENCE:1980047
-DTSTART:20270111T070000
-DTEND:20270111T074500
-SUMMARY:Rad: Sweet Spot 2×8
-DESCRIPTION:Knapp unter der Schwelle: fast der volle Schwellenreiz\, aber
-  schneller erholt.\n\n• 5 min · Einrollen · 45–55 % FTP\n• 5 min
-  · Etwas mehr Druck · 60–70 % FTP\n• 2× (8 min · Sweet Spot · 8
- 8–93 % FTP / 4 min · Locker · 45–55 % FTP)\n• 11 min · Ausrolle
- n · 45–55 % FTP
-URL:trainingsplan:2027-01-11-rad_q
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT600M
-DESCRIPTION:Rad: Sweet Spot 2×8
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:2027-01-11-kraft1@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980047
-DTSTART:20270112T070000
-DTEND:20270112T074500
+SEQUENCE:1980050
+DTSTART:20270111T070000
+DTEND:20270111T074000
 SUMMARY:Kraft: Oberkörper
 DESCRIPTION:Gewicht so wählen\, dass am Satzende noch 2 saubere Wiederho
  lungen gingen.\nDrücken\, Ziehen und Rumpf. Die Beine bleiben frisch f
@@ -135,8 +115,7 @@ DESCRIPTION:Gewicht so wählen\, dass am Satzende noch 2 saubere Wiederho
  e Aufwärmsätze\n• 3× Bankdrücken: 10 Wdh.\, 1:30 min Pause\n• 3
  × Rudern am Kabel: 10 Wdh.\, 1:30 min Pause\n• 3× Schulterdrücken (
  Kurzhanteln): 10 Wdh.\, 1:30 min Pause\n• 3× Latzug: 10 Wdh.\, 1:30 m
- in Pause\n• 3× Face Pulls: 12 Wdh.\, 1 min Pause\n• 3× Seitstütz:
-  30 s je Seite\, 1 min Pause
+ in Pause\n• 3× Face Pulls: 12 Wdh.\, 1 min Pause
 URL:trainingsplan:2027-01-11-kraft1
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -147,9 +126,9 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-11-lauf_q@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980047
-DTSTART:20270113T070000
-DTEND:20270113T073500
+SEQUENCE:1980050
+DTSTART:20270112T070000
+DTEND:20270112T073500
 SUMMARY:Lauf: Hügelsprints 8×30 s
 DESCRIPTION:Kraft fürs Laufen mit wenig Aufprall. Bergab locker zurückt
  raben.\n\n• 10 min · Einlaufen zum Hügel\n• 8× (30 s · Kräftig 
@@ -165,9 +144,9 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-11-kraft2@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980047
-DTSTART:20270114T070000
-DTEND:20270114T074500
+SEQUENCE:1980050
+DTSTART:20270113T070000
+DTEND:20270113T074000
 SUMMARY:Kraft: Beine
 DESCRIPTION:Gewicht so wählen\, dass am Satzende noch 2 saubere Wiederho
  lungen gingen.\nKniebeuge\, Hüftstreckung\, einbeinige Stabilität. Sch
@@ -185,15 +164,51 @@ DESCRIPTION:Kraft: Beine
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-11-rad_q@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980050
+DTSTART:20270115T070000
+DTEND:20270115T074500
+SUMMARY:Rad: Sweet Spot 2×8
+DESCRIPTION:Knapp unter der Schwelle: fast der volle Schwellenreiz\, aber
+  schneller erholt.\n\n• 5 min · Einrollen · 45–55 % FTP\n• 5 min
+  · Etwas mehr Druck · 60–70 % FTP\n• 2× (8 min · Sweet Spot · 8
+ 8–93 % FTP / 4 min · Locker · 45–55 % FTP)\n• 11 min · Ausrolle
+ n · 45–55 % FTP
+URL:trainingsplan:2027-01-11-rad_q
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT600M
+DESCRIPTION:Rad: Sweet Spot 2×8
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-11-lauf_lang@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980050
+DTSTART:20270116T070000
+DTEND:20270116T074000
+SUMMARY:Langer Lauf
+DESCRIPTION:Gewöhnt Sehnen\, Knochen und Kopf an Dauer. Ruhig bleiben.\n
+ \n• 5 min · Ganz ruhig anlaufen\n• 30 min · Locker\, Unterhaltungs
+ tempo · Pulszone 2\n• 5 min · Auslaufen
+URL:trainingsplan:2027-01-11-lauf_lang
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT600M
+DESCRIPTION:Langer Lauf
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-11-rad_lang@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980047
-DTSTART:20270116T070000
-DTEND:20270116T081000
+SEQUENCE:1980050
+DTSTART:20270117T070000
+DTEND:20270117T080000
 SUMMARY:Rad: Lange Grundlage
 DESCRIPTION:Ruhiger Umfang baut die aerobe Basis auf\, von der alles ande
  re lebt. Du solltest dich dabei unterhalten können.\n\n• 10 min · Ei
- nrollen · 50–60 % FTP\n• 55 min · Grundlage\, gleichmäßig · 62
+ nrollen · 50–60 % FTP\n• 45 min · Grundlage\, gleichmäßig · 62
  –72 % FTP\n• 5 min · Ausrollen · 45–55 % FTP
 URL:trainingsplan:2027-01-11-rad_lang
 BEGIN:VALARM
