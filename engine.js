@@ -378,6 +378,7 @@ function spec(r, S, meta, adj, f, m) {
 const kurz = s => { let h = 5381, g = 52711; for (let i = 0; i < s.length; i++) { h = (h * 33 ^ s.charCodeAt(i)) >>> 0; g = (g * 31 + s.charCodeAt(i)) >>> 0; } return h.toString(36) + g.toString(36); };
 const weekKey = (S, m, meta, ad) => kurz(JSON.stringify([S.start, S.goal, S.hours, S.n, S.avail, S.times, S.kraftMin, S.bike, S.gym, S.test, S.phases.filter(p => p.from <= add(m, 6) && p.to >= m).map(p => [p.from, p.to, p.mode]), S.termine ? [...Array(7).keys()].map(k => fenster(S, add(m, k))) : 0, meta.type, meta.ph, meta.i, meta.cyc, +ad.f.toFixed(3), ad.adj]));
 function planWeek(S, weeks, m, today) {
+  S = (S.stufen || []).filter(x => x.ab <= m).reduce((o, { ab, ...r }) => ({ ...o, ...r }), S); // Umfang steigt in Stufen
   const meta = weekMeta(S, m), ad = adapt(S, weeks, m, today), old = weeks[m], key = weekKey(S, m, meta, ad);
   if (old && old.key === key) return old;
   const asOf = [old ? today : m, S.since || m].sort().pop(), first = clamp(diff(m, asOf), 0, 7);
