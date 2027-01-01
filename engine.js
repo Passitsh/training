@@ -201,6 +201,7 @@ const an = m => mk('wu', m, .65, .75, 'Ruhig anlaufen'), jog = (m, t) => mk('on'
 const FM = 'FatMax-Bereich: hier verbrennst du pro Minute viel Fett und kannst noch in ganzen Sätzen reden. 70–75 % FTP ist ein Richtwert.';
 const VAR = {
   fatmax: { n: 'FatMax 3×12', why: FM, st: () => [ein(), { x: 3, st: [mk('on', 12, .70, .75, 'FatMax'), leicht(3)] }], rest: aus },
+  ruhig: { n: 'Lockere Grundlage', why: 'Ruhig Kilometer sammeln. Du sollst dich dabei gut unterhalten können.', st: m => [ein(), grund(m - 15)], rest: aus },
   fatmax_lang: { n: 'FatMax 3×15', why: FM, st: () => [ein(), { x: 3, st: [mk('on', 15, .70, .75, 'FatMax'), leicht(3)] }], rest: aus },
   kadenz: { n: 'Trittfrequenzspiel 5×3', why: 'Runder, schneller Tritt bei wenig Druck. Ruhig sitzen bleiben, nicht hüpfen.', st: m => [ein(), { x: 5, st: [mk('on', 3, .60, .70, 'Schnell und rund treten', { cad: [100, 110] }), mk('off', 5, .60, .68, 'Normaler Tritt')] }, grund(m - 55)], rest: aus },
   ss_pyramide: { n: 'Sweet-Spot-Pyramide 2-4-6-4-2', why: 'Knapp unter der Schwelle, rauf und wieder runter. Alle Stufen gleich stark fahren.', st: () => [ein(), ...[2, 4, 6, 4, 2].flatMap((x, i) => [mk('on', x, .88, .94, 'Sweet Spot'), ...(i < 4 ? [leicht(2)] : [])])], rest: aus },

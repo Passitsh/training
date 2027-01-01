@@ -62,6 +62,16 @@
     }
    },
    {
+    "ab": "2027-01-11",
+    "hours": 3,
+    "kraftMin": 40,
+    "n": {
+     "rad": 3,
+     "lauf": 1,
+     "kraft": 2
+    }
+   },
+   {
     "ab": "2027-02-01",
     "hours": 3.25,
     "kraftMin": 50,
@@ -92,8 +102,8 @@
     }
    }
   ],
-  "garminBis": "2027-01-10",
-  "kalenderBis": "2027-01-10"
+  "garminBis": "2027-01-31",
+  "kalenderBis": "2027-01-31"
  },
  "wochen": {
   "2026-12-28": {
@@ -272,15 +282,16 @@
     },
     {
      "id": "2027-01-11-lauf_lang-j",
-     "role": "lauf_lang",
-     "sp": "lauf",
-     "kind": "l_lang",
+     "role": "rad_e",
+     "sp": "rad",
+     "kind": "r_lang",
      "L": 0,
      "d": "2027-01-16",
      "t": "07:00",
-     "min": 40,
+     "min": 45,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "ruhig"
     },
     {
      "id": "2027-01-11-rad_lang-j",
@@ -290,7 +301,7 @@
      "L": 0,
      "d": "2027-01-17",
      "t": "07:00",
-     "min": 75,
+     "min": 80,
      "lock": 1,
      "ownT": 1,
      "v": "fatmax_lang"
@@ -361,15 +372,16 @@
     },
     {
      "id": "2027-01-18-lauf_lang-j",
-     "role": "lauf_lang",
-     "sp": "lauf",
-     "kind": "l_lang",
+     "role": "rad_e",
+     "sp": "rad",
+     "kind": "r_lang",
      "L": 0,
      "d": "2027-01-23",
      "t": "07:00",
-     "min": 45,
+     "min": 65,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "antritte"
     },
     {
      "id": "2027-01-18-rad_lang-j",
@@ -379,10 +391,9 @@
      "L": 0,
      "d": "2027-01-24",
      "t": "07:00",
-     "min": 80,
+     "min": 95,
      "lock": 1,
-     "ownT": 1,
-     "v": "antritte"
+     "ownT": 1
     }
    ],
    "notes": []
@@ -397,7 +408,7 @@
    "s": [
     {
      "id": "2027-01-25-rad_q-j",
-     "role": "rad_q",
+     "role": "rad_e",
      "sp": "rad",
      "kind": "r_locker",
      "L": 0,
@@ -450,7 +461,7 @@
     },
     {
      "id": "2027-01-25-rad_lang-j",
-     "role": "rad_lang",
+     "role": "rad_q",
      "sp": "rad",
      "kind": "r_lang",
      "L": 0,
@@ -463,13 +474,13 @@
     },
     {
      "id": "2027-01-25-lauf_lang-j",
-     "role": "lauf_lang",
-     "sp": "lauf",
-     "kind": "l_locker",
+     "role": "rad_lang",
+     "sp": "rad",
+     "kind": "r_lang",
      "L": 0,
      "d": "2027-01-31",
      "t": "16:00",
-     "min": 30,
+     "min": 100,
      "lock": 1,
      "ownT": 1
     }
