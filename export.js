@@ -31,7 +31,7 @@ function zeilen(s, S) { // lesbare Schrittliste
   const f = T.full(s, S), one = x => x.k === 'ex' ? `${T.EX[x.key].n}: ${exText(x)}` : x.k === 'rest' ? `${dauer(x.s)} Pause` : [dauer(x.s), x.t, zielText(x, s.sp, S)].filter(Boolean).join(' · ');
   return f.st.map(x => x.x ? x.st[0].k === 'ex' ? `${x.x}× ${one(x.st[0])}, ${dauer(x.st[1].s)} Pause` : `${x.x}× (${x.st.map(one).join(' / ')})` : one(x));
 }
-const titel = (s, S) => { if (s.test) return 'TEST: ' + titel({ ...s, test: 0 }, S); const t = T.full(s, S).title; return s.sp === 'lauf' && /lauf/i.test(t) ? t : `${SPORT[s.sp]}: ${t}`; };
+const titel = (s, S) => { if (s.st === 'done') return '✓ ' + titel({ ...s, st: 0 }, S); if (s.test) return 'TEST: ' + titel({ ...s, test: 0 }, S); const t = T.full(s, S).title; return s.sp === 'lauf' && /lauf/i.test(t) ? t : `${SPORT[s.sp]}: ${t}`; };
 
 /* ---------- Garmin Connect (JSON) ---------- */
 const GS = { rad: { sportTypeId: 2, sportTypeKey: 'cycling', displayOrder: 2 }, lauf: { sportTypeId: 1, sportTypeKey: 'running', displayOrder: 1 }, kraft: { sportTypeId: 5, sportTypeKey: 'strength_training', displayOrder: 5 } };

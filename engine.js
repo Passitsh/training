@@ -255,7 +255,7 @@ const TYPE = { einstieg: 'Einstieg', aufbau: 'Aufbau', entlastung: 'Entlastung',
 
 /* ---------- Anpassung an deine Rückmeldungen ---------- */
 function review(week, S) {
-  const s = week.s.filter(x => !x.extra && !x.weg), known = s.filter(x => x.st);
+  const s = week.s.filter(x => !x.extra && !x.weg && (x.sp !== 'kraft' || x.st)), known = s.filter(x => x.st);
   if (!known.length) return null;
   const L = x => load(x, S) || 1, plan = s.reduce((a, x) => a + L(x), 0);
   const ist = s.filter(x => x.st === 'done').reduce((a, x) => a + L(x) * clamp(x.act && x.act.min ? x.act.min / x.min : 1, .3, 1.2), 0)

@@ -1,7 +1,7 @@
 name: Trainings-Abo
 on:
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,6 +17,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Erledigtes holen
+        continue-on-error: true
+        env:
+          INTERVALS: ${{ secrets.INTERVALS }}
+        run: node aktiv.js
       - name: Plan rechnen
         env:
           KALENDER: ${{ secrets.KALENDER }}

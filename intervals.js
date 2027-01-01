@@ -11,7 +11,8 @@ function text(s, S) {
 }
 function wunsch(stand, heute) {
   const S = T.withDef(stand.einstellung), ende = T.add(T.monday(heute), 20);
-  return Object.values(stand.wochen).flatMap(w => w.s).filter(s => s.sp !== 'kraft' && !s.weg && !s.extra && !s.st && s.d >= heute && (s.d >= S.since || s.test) && s.d <= ende).map(s => {
+  return Object.values(stand.wochen).flatMap(w => w.s).map(s => ({ ...s })).filter(s => s.sp !== 'kraft' && !s.weg && !s.extra && (!s.st || (s.st === 'done' && !s.was && s.d === heute)) && s.d >= heute && (s.d >= S.since || s.test) && s.d <= ende).map(s => {
+    delete s.st; // nach dem Training bleibt der Eintrag von heute unverändert stehen
     const e = { category: 'WORKOUT', type: s.sp === 'rad' ? 'Ride' : 'Run', start_date_local: `${s.d}T${s.t}:00`, name: X.titel(s, S), description: text(s, S), moving_time: Math.round(T.secs(T.full(s, S).st)) };
     return { ...e, external_id: `tp-${s.id}-${X.hash(e)}` };
   });
