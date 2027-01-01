@@ -147,7 +147,8 @@
      "min": 60,
      "lock": 1,
      "ownT": 1,
-     "v": "fatmax"
+     "v": "fatmax",
+     "nochmal": "f230"
     },
     {
      "id": "2027-01-04-lauf_q-j",
@@ -215,7 +216,8 @@
      "min": 75,
      "lock": 1,
      "ownT": 1,
-     "v": "kadenz"
+     "v": "kadenz",
+     "nochmal": "f230"
     }
    ],
    "notes": []
@@ -280,7 +282,8 @@
      "min": 45,
      "lock": 1,
      "ownT": 1,
-     "v": "ss_pyramide"
+     "v": "ss_pyramide",
+     "nochmal": "f230"
     },
     {
      "id": "2027-01-11-lauf_lang-j",
@@ -293,7 +296,8 @@
      "min": 45,
      "lock": 1,
      "ownT": 1,
-     "v": "ruhig"
+     "v": "ruhig",
+     "nochmal": "f230"
     },
     {
      "id": "2027-01-11-rad_lang-j",
@@ -306,7 +310,8 @@
      "min": 80,
      "lock": 1,
      "ownT": 1,
-     "v": "fatmax_lang"
+     "v": "fatmax_lang",
+     "nochmal": "f230"
     }
    ],
    "notes": []
@@ -371,7 +376,8 @@
      "min": 45,
      "lock": 1,
      "ownT": 1,
-     "v": "over_under"
+     "v": "over_under",
+     "nochmal": "f230"
     },
     {
      "id": "2027-01-18-lauf_lang-j",
@@ -384,7 +390,8 @@
      "min": 65,
      "lock": 1,
      "ownT": 1,
-     "v": "antritte"
+     "v": "antritte",
+     "nochmal": "f230"
     },
     {
      "id": "2027-01-18-rad_lang-j",
@@ -396,7 +403,8 @@
      "t": "07:00",
      "min": 95,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "nochmal": "f230"
     }
    ],
    "notes": []
@@ -419,7 +427,8 @@
      "t": "19:45",
      "min": 30,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "nochmal": "f230"
     },
     {
      "id": "2027-01-25-kraft1-j",
@@ -474,7 +483,8 @@
      "min": 60,
      "lock": 1,
      "ownT": 1,
-     "v": "fatmax"
+     "v": "fatmax",
+     "nochmal": "f230"
     },
     {
      "id": "2027-01-25-lauf_lang-j",
@@ -486,7 +496,8 @@
      "t": "16:00",
      "min": 100,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "nochmal": "f230"
     }
    ]
   },
