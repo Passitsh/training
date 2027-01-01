@@ -9,25 +9,26 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 BEGIN:VEVENT
 UID:2027-01-04-rad_q-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270105T180000
 DTEND:20270105T190000
-SUMMARY:Rad: Lange Grundlage
-DESCRIPTION:Ruhiger Umfang baut die aerobe Basis auf\, von der alles ande
- re lebt. Du solltest dich dabei unterhalten können.\n\n• 10 min · Ei
- nrollen · 50–60 % FTP\n• 45 min · Grundlage\, gleichmäßig · 62
- –72 % FTP\n• 5 min · Ausrollen · 45–55 % FTP
+SUMMARY:Rad: FatMax 3×12
+DESCRIPTION:FatMax-Bereich: hier verbrennst du pro Minute viel Fett und k
+ annst noch in ganzen Sätzen reden. 70–75 % FTP ist ein Richtwert.\n\n
+ • 10 min · Einrollen · 50–60 % FTP\n• 3× (12 min · FatMax · 7
+ 0–75 % FTP / 3 min · Locker · 50–58 % FTP)\n• 5 min · Ausrollen
+  · 45–55 % FTP
 URL:trainingsplan:2027-01-04-rad_q-j
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT60M
-DESCRIPTION:Rad: Lange Grundlage
+DESCRIPTION:Rad: FatMax 3×12
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-lauf_q-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270106T100000
 DTEND:20270106T103000
 SUMMARY:Lockerer Lauf
@@ -44,164 +45,144 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-kraft1-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270107T070000
 DTEND:20270107T074000
-SUMMARY:Kraft: Oberkörper
-DESCRIPTION:Gewicht so wählen\, dass am Satzende noch 3 saubere Wiederho
- lungen gingen.\nDrücken\, Ziehen und Rumpf. Die Beine bleiben frisch f
- ür Rad und Laufen.\n\n• 5 min · Aufwärmen: Mobilität\, dann leicht
- e Aufwärmsätze\n• 3× Bankdrücken: 10 Wdh.\, 1:30 min Pause\n• 3
- × Rudern am Kabel: 10 Wdh.\, 1:30 min Pause\n• 3× Schulterdrücken (
- Kurzhanteln): 10 Wdh.\, 1:30 min Pause\n• 3× Latzug: 10 Wdh.\, 1:30 m
- in Pause\n• 3× Face Pulls: 12 Wdh.\, 1 min Pause
+SUMMARY:Krafttraining: Oberkörper
+DESCRIPTION:
 URL:trainingsplan:2027-01-04-kraft1-j
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT600M
-DESCRIPTION:Kraft: Oberkörper
+DESCRIPTION:Krafttraining: Oberkörper
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-lauf_lang-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270108T183000
 DTEND:20270108T190500
-SUMMARY:Lockerer Lauf
-DESCRIPTION:Umfang ohne Ermüdung. Lieber zu langsam als zu schnell.\n\n
- • 5 min · Ganz ruhig anlaufen\n• 25 min · Locker\, Unterhaltungste
- mpo · Pulszone 2\n• 5 min · Auslaufen
+SUMMARY:Lauf mit 5 Steigerungen
+DESCRIPTION:Locker laufen\, dann kurz flott für Technik und Schrittfrequ
+ enz.\n\n• 5 min · Ruhig anlaufen\n• 17:30 min · Locker · Pulszone
+  2\n• 5× (20 s · Flott und locker\, kein Sprint / 1:10 min · Traben
+ )\n• 5 min · Auslaufen
 URL:trainingsplan:2027-01-04-lauf_lang-j
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT60M
-DESCRIPTION:Lockerer Lauf
+DESCRIPTION:Lauf mit 5 Steigerungen
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-kraft2-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270109T080000
 DTEND:20270109T084000
-SUMMARY:Kraft: Beine
-DESCRIPTION:Gewicht so wählen\, dass am Satzende noch 3 saubere Wiederho
- lungen gingen.\nKniebeuge\, Hüftstreckung\, einbeinige Stabilität. Sch
- weres Beintraining verbessert auch die Ökonomie auf Rad und Laufstrecke
- .\n\n• 5 min · Aufwärmen: Mobilität\, dann leichte Aufwärmsätze\n
- • 3× Kniebeuge: 10 Wdh.\, 1:30 min Pause\n• 3× Rumänisches Kreuzh
- eben: 10 Wdh.\, 1:30 min Pause\n• 3× Bulgarische Kniebeuge: 12 Wdh. j
- e Seite\, 1 min Pause\n• 3× Wadenheben: 12 Wdh.\, 1 min Pause\n• 3
- × Dead Bug: 12 Wdh. je Seite\, 1 min Pause
+SUMMARY:Krafttraining: Leg Day
+DESCRIPTION:
 URL:trainingsplan:2027-01-04-kraft2-j
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT660M
-DESCRIPTION:Kraft: Beine
+DESCRIPTION:Krafttraining: Leg Day
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-rad_lang-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270110T070000
 DTEND:20270110T081500
-SUMMARY:Rad: Lange Grundlage
-DESCRIPTION:Ruhiger Umfang baut die aerobe Basis auf\, von der alles ande
- re lebt. Du solltest dich dabei unterhalten können.\n\n• 10 min · Ei
- nrollen · 50–60 % FTP\n• 60 min · Grundlage\, gleichmäßig · 62
- –72 % FTP\n• 5 min · Ausrollen · 45–55 % FTP
+SUMMARY:Rad: Trittfrequenzspiel 5×3
+DESCRIPTION:Runder\, schneller Tritt bei wenig Druck. Ruhig sitzen bleibe
+ n\, nicht hüpfen.\n\n• 10 min · Einrollen · 50–60 % FTP\n• 5× 
+ (3 min · Schnell und rund treten · 60–70 % FTP / 5 min · Normaler T
+ ritt · 60–68 % FTP)\n• 20 min · Grundlage · 62–70 % FTP\n• 5 
+ min · Ausrollen · 45–55 % FTP
 URL:trainingsplan:2027-01-04-rad_lang-j
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT600M
-DESCRIPTION:Rad: Lange Grundlage
+DESCRIPTION:Rad: Trittfrequenzspiel 5×3
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-11-kraft1-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270111T070000
 DTEND:20270111T074000
-SUMMARY:Kraft: Oberkörper
-DESCRIPTION:Gewicht so wählen\, dass am Satzende noch 2 saubere Wiederho
- lungen gingen.\nDrücken\, Ziehen und Rumpf. Die Beine bleiben frisch f
- ür Rad und Laufen.\n\n• 5 min · Aufwärmen: Mobilität\, dann leicht
- e Aufwärmsätze\n• 3× Bankdrücken: 10 Wdh.\, 1:30 min Pause\n• 3
- × Rudern am Kabel: 10 Wdh.\, 1:30 min Pause\n• 3× Schulterdrücken (
- Kurzhanteln): 10 Wdh.\, 1:30 min Pause\n• 3× Latzug: 10 Wdh.\, 1:30 m
- in Pause\n• 3× Face Pulls: 12 Wdh.\, 1 min Pause
+SUMMARY:Krafttraining: Schultern u. Brust
+DESCRIPTION:
 URL:trainingsplan:2027-01-11-kraft1-j
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT600M
-DESCRIPTION:Kraft: Oberkörper
+DESCRIPTION:Krafttraining: Schultern u. Brust
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-11-lauf_q-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270112T070000
 DTEND:20270112T073500
-SUMMARY:Lockerer Lauf
-DESCRIPTION:Umfang ohne Ermüdung. Lieber zu langsam als zu schnell.\n\n
- • 5 min · Ganz ruhig anlaufen\n• 25 min · Locker\, Unterhaltungste
- mpo · Pulszone 2\n• 5 min · Auslaufen
+SUMMARY:Crescendo-Lauf
+DESCRIPTION:Ruhig anfangen und steigern. Der letzte Abschnitt ist zügig\
+ , aber noch kontrolliert.\n\n• 15 min · Locker · Pulszone 2\n• 10 
+ min · Mittel · Pulszone 3\n• 5 min · Zügig · Pulszone 4\n• 5 mi
+ n · Auslaufen
 URL:trainingsplan:2027-01-11-lauf_q-j
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT600M
-DESCRIPTION:Lockerer Lauf
+DESCRIPTION:Crescendo-Lauf
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-11-kraft2-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270113T070000
 DTEND:20270113T074000
-SUMMARY:Kraft: Beine
-DESCRIPTION:Gewicht so wählen\, dass am Satzende noch 2 saubere Wiederho
- lungen gingen.\nKniebeuge\, Hüftstreckung\, einbeinige Stabilität. Sch
- weres Beintraining verbessert auch die Ökonomie auf Rad und Laufstrecke
- .\n\n• 5 min · Aufwärmen: Mobilität\, dann leichte Aufwärmsätze\n
- • 3× Kniebeuge: 10 Wdh.\, 1:30 min Pause\n• 3× Rumänisches Kreuzh
- eben: 10 Wdh.\, 1:30 min Pause\n• 3× Bulgarische Kniebeuge: 12 Wdh. j
- e Seite\, 1 min Pause\n• 3× Wadenheben: 12 Wdh.\, 1 min Pause\n• 3
- × Dead Bug: 12 Wdh. je Seite\, 1 min Pause
+SUMMARY:Krafttraining: Leg Day
+DESCRIPTION:
 URL:trainingsplan:2027-01-11-kraft2-j
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT600M
-DESCRIPTION:Kraft: Beine
+DESCRIPTION:Krafttraining: Leg Day
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-11-rad_q-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270115T070000
 DTEND:20270115T074500
-SUMMARY:Rad: Sweet Spot 2×8
-DESCRIPTION:Knapp unter der Schwelle: fast der volle Schwellenreiz\, aber
-  schneller erholt.\n\n• 5 min · Einrollen · 45–55 % FTP\n• 5 min
-  · Etwas mehr Druck · 60–70 % FTP\n• 2× (8 min · Sweet Spot · 8
- 8–93 % FTP / 4 min · Locker · 45–55 % FTP)\n• 11 min · Ausrolle
- n · 45–55 % FTP
+SUMMARY:Rad: Sweet-Spot-Pyramide 2-4-6-4-2
+DESCRIPTION:Knapp unter der Schwelle\, rauf und wieder runter. Alle Stufe
+ n gleich stark fahren.\n\n• 10 min · Einrollen · 50–60 % FTP\n• 
+ 2 min · Sweet Spot · 88–94 % FTP\n• 2 min · Locker · 50–58 % F
+ TP\n• 4 min · Sweet Spot · 88–94 % FTP\n• 2 min · Locker · 50
+ –58 % FTP\n• 6 min · Sweet Spot · 88–94 % FTP\n• 2 min · Lock
+ er · 50–58 % FTP\n• 4 min · Sweet Spot · 88–94 % FTP\n• 2 min
+  · Locker · 50–58 % FTP\n• 2 min · Sweet Spot · 88–94 % FTP\n
+ • 9 min · Ausrollen · 45–55 % FTP
 URL:trainingsplan:2027-01-11-rad_q-j
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT600M
-DESCRIPTION:Rad: Sweet Spot 2×8
+DESCRIPTION:Rad: Sweet-Spot-Pyramide 2-4-6-4-2
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-11-lauf_lang-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270116T070000
 DTEND:20270116T074000
 SUMMARY:Langer Lauf
@@ -218,19 +199,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-11-rad_lang-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980055
+SEQUENCE:1980069
 DTSTART:20270117T070000
 DTEND:20270117T081500
-SUMMARY:Rad: Lange Grundlage
-DESCRIPTION:Ruhiger Umfang baut die aerobe Basis auf\, von der alles ande
- re lebt. Du solltest dich dabei unterhalten können.\n\n• 10 min · Ei
- nrollen · 50–60 % FTP\n• 60 min · Grundlage\, gleichmäßig · 62
- –72 % FTP\n• 5 min · Ausrollen · 45–55 % FTP
+SUMMARY:Rad: FatMax 3×15
+DESCRIPTION:FatMax-Bereich: hier verbrennst du pro Minute viel Fett und k
+ annst noch in ganzen Sätzen reden. 70–75 % FTP ist ein Richtwert.\n\n
+ • 10 min · Einrollen · 50–60 % FTP\n• 3× (15 min · FatMax · 7
+ 0–75 % FTP / 3 min · Locker · 50–58 % FTP)\n• 11 min · Ausrolle
+ n · 45–55 % FTP
 URL:trainingsplan:2027-01-11-rad_lang-j
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT600M
-DESCRIPTION:Rad: Lange Grundlage
+DESCRIPTION:Rad: FatMax 3×15
 END:VALARM
 END:VEVENT
 END:VCALENDAR
