@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 BEGIN:VEVENT
 UID:2027-01-04-rad_q-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980426
+SEQUENCE:1980499
 DTSTART:20270105T180000
 DTEND:20270105T190000
 SUMMARY:Rad: FatMax 3×12
@@ -28,7 +28,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-lauf_q-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980426
+SEQUENCE:1980499
 DTSTART:20270106T100000
 DTEND:20270106T103000
 SUMMARY:Lockerer Lauf
@@ -45,7 +45,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-kraft1-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980426
+SEQUENCE:1980499
 DTSTART:20270107T134500
 DTEND:20270107T142500
 SUMMARY:Krafttraining: Oberkörper
@@ -60,7 +60,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-lauf_lang-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980426
+SEQUENCE:1980499
 DTSTART:20270108T134500
 DTEND:20270108T142000
 SUMMARY:Lauf mit 5 Steigerungen
@@ -78,7 +78,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-kraft2-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980426
+SEQUENCE:1980499
 DTSTART:20270109T080000
 DTEND:20270109T084000
 SUMMARY:Krafttraining: Leg Day
@@ -93,7 +93,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-04-rad_lang-j@trainingsplan
 DTSTAMP:20270101T000000Z
-SEQUENCE:1980426
+SEQUENCE:1980499
 DTSTART:20270110T070000
 DTEND:20270110T081500
 SUMMARY:Rad: Trittfrequenzspiel 5×3
@@ -107,6 +107,324 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT600M
 DESCRIPTION:Rad: Trittfrequenzspiel 5×3
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-11-lauf_q-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270111T070000
+DTEND:20270111T073500
+SUMMARY:Crescendo-Lauf
+DESCRIPTION:Ruhig anfangen und steigern. Der letzte Abschnitt ist zügig\
+ , aber noch kontrolliert.\n\n• 15 min · Locker · Pulszone 2\n• 10 
+ min · Mittel · Pulszone 3\n• 5 min · Zügig · Pulszone 4\n• 5 mi
+ n · Auslaufen
+URL:trainingsplan:2027-01-11-lauf_q-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT600M
+DESCRIPTION:Crescendo-Lauf
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-11-kraft1-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270112T191500
+DTEND:20270112T195500
+SUMMARY:Krafttraining: Schultern u. Brust
+DESCRIPTION:
+URL:trainingsplan:2027-01-11-kraft1-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT60M
+DESCRIPTION:Krafttraining: Schultern u. Brust
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-11-kraft2-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270113T070000
+DTEND:20270113T074000
+SUMMARY:Krafttraining: Leg Day
+DESCRIPTION:
+URL:trainingsplan:2027-01-11-kraft2-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT600M
+DESCRIPTION:Krafttraining: Leg Day
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-11-rad_q-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270115T070000
+DTEND:20270115T074500
+SUMMARY:Rad: Sweet-Spot-Pyramide 2-4-6-4-2
+DESCRIPTION:Knapp unter der Schwelle\, rauf und wieder runter. Alle Stufe
+ n gleich stark fahren.\n\n• 10 min · Einrollen · 50–60 % FTP\n• 
+ 2 min · Sweet Spot · 88–94 % FTP\n• 2 min · Locker · 50–58 % F
+ TP\n• 4 min · Sweet Spot · 88–94 % FTP\n• 2 min · Locker · 50
+ –58 % FTP\n• 6 min · Sweet Spot · 88–94 % FTP\n• 2 min · Lock
+ er · 50–58 % FTP\n• 4 min · Sweet Spot · 88–94 % FTP\n• 2 min
+  · Locker · 50–58 % FTP\n• 2 min · Sweet Spot · 88–94 % FTP\n
+ • 9 min · Ausrollen · 45–55 % FTP
+URL:trainingsplan:2027-01-11-rad_q-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT600M
+DESCRIPTION:Rad: Sweet-Spot-Pyramide 2-4-6-4-2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-11-lauf_lang-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270116T070000
+DTEND:20270116T074500
+SUMMARY:Rad: Lockere Grundlage
+DESCRIPTION:Ruhig Kilometer sammeln. Du sollst dich dabei gut unterhalten
+  können.\n\n• 10 min · Einrollen · 50–60 % FTP\n• 30 min · Gru
+ ndlage · 62–70 % FTP\n• 5 min · Ausrollen · 45–55 % FTP
+URL:trainingsplan:2027-01-11-lauf_lang-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT600M
+DESCRIPTION:Rad: Lockere Grundlage
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-11-rad_lang-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270117T070000
+DTEND:20270117T082000
+SUMMARY:Rad: FatMax 3×15
+DESCRIPTION:FatMax-Bereich: hier verbrennst du pro Minute viel Fett und k
+ annst noch in ganzen Sätzen reden. 70–75 % FTP ist ein Richtwert.\n\n
+ • 10 min · Einrollen · 50–60 % FTP\n• 3× (15 min · FatMax · 7
+ 0–75 % FTP / 3 min · Locker · 50–58 % FTP)\n• 16 min · Ausrolle
+ n · 45–55 % FTP
+URL:trainingsplan:2027-01-11-rad_lang-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT600M
+DESCRIPTION:Rad: FatMax 3×15
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-18-kraft1-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270118T191500
+DTEND:20270118T201000
+SUMMARY:Krafttraining: Oberkörper + Arme
+DESCRIPTION:
+URL:trainingsplan:2027-01-18-kraft1-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT60M
+DESCRIPTION:Krafttraining: Oberkörper + Arme
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-18-lauf_q-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270119T194500
+DTEND:20270119T202000
+SUMMARY:Laufpyramide 30–75 s
+DESCRIPTION:Kurze flotte Stücke rauf und runter\, dazwischen gleich lang
+  traben.\n\n• 10 min · Ruhig anlaufen\n• 30 s · Flott\, nicht voll
+ \n• 30 s · Traben\n• 45 s · Flott\, nicht voll\n• 45 s · Traben
+ \n• 1 min · Flott\, nicht voll\n• 1 min · Traben\n• 1:15 min · 
+ Flott\, nicht voll\n• 1:15 min · Traben\n• 1 min · Flott\, nicht v
+ oll\n• 1 min · Traben\n• 45 s · Flott\, nicht voll\n• 45 s · Tr
+ aben\n• 30 s · Flott\, nicht voll\n• 30 s · Traben\n• 8:30 min 
+ · Locker · Pulszone 2\n• 5 min · Auslaufen
+URL:trainingsplan:2027-01-18-lauf_q-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT60M
+DESCRIPTION:Laufpyramide 30–75 s
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-18-kraft2-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270120T191500
+DTEND:20270120T195500
+SUMMARY:Krafttraining: Leg Day
+DESCRIPTION:
+URL:trainingsplan:2027-01-18-kraft2-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT60M
+DESCRIPTION:Krafttraining: Leg Day
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-18-rad_q-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270121T194500
+DTEND:20270121T203000
+SUMMARY:Rad: Over-Unders 3×6
+DESCRIPTION:Wechsel knapp unter und über der Schwelle: Du lernst\, Lakta
+ t beim Weiterfahren abzubauen.\n\n• 10 min · Einrollen · 50–60 % F
+ TP\n• 3× (1:30 min · Drunter · 88–92 % FTP / 30 s · Drüber · 1
+ 03–107 % FTP / 1:30 min · Drunter · 88–92 % FTP / 30 s · Drüber 
+ · 103–107 % FTP / 1:30 min · Drunter · 88–92 % FTP / 30 s · Drü
+ ber · 103–107 % FTP / 3 min · Locker · 50–58 % FTP)\n• 8 min ·
+  Ausrollen · 45–55 % FTP
+URL:trainingsplan:2027-01-18-rad_q-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT60M
+DESCRIPTION:Rad: Over-Unders 3×6
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-18-lauf_lang-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270123T070000
+DTEND:20270123T080500
+SUMMARY:Rad: Grundlage mit 6 Antritten
+DESCRIPTION:Kurze Sprints wecken Kraft und Technik\, ohne müde zu machen
+ . Dazwischen wirklich ruhig.\n\n• 10 min · Einrollen · 50–60 % FTP
+ \n• 6× (10 s · Antritt · 150–200 % FTP / 8:50 min · Grundlage ·
+  62–70 % FTP)
+URL:trainingsplan:2027-01-18-lauf_lang-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT600M
+DESCRIPTION:Rad: Grundlage mit 6 Antritten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-18-rad_lang-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270124T070000
+DTEND:20270124T083500
+SUMMARY:Rad: Lange Grundlage
+DESCRIPTION:Ruhiger Umfang baut die aerobe Basis auf\, von der alles ande
+ re lebt. Du solltest dich dabei unterhalten können.\n\n• 10 min · Ei
+ nrollen · 50–60 % FTP\n• 80 min · Grundlage\, gleichmäßig · 62
+ –72 % FTP\n• 5 min · Ausrollen · 45–55 % FTP
+URL:trainingsplan:2027-01-18-rad_lang-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT600M
+DESCRIPTION:Rad: Lange Grundlage
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-25-rad_q-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270125T194500
+DTEND:20270125T201500
+SUMMARY:Rad: Locker rollen
+DESCRIPTION:Bewegung ohne nennenswerte Belastung. Zu leicht gibt es hier 
+ nicht.\n\n• 5 min · Einrollen · 45–55 % FTP\n• 20 min · Locker\
+ , hohe Trittfrequenz · 52–62 % FTP\n• 5 min · Ausrollen · 45–52
+  % FTP
+URL:trainingsplan:2027-01-25-rad_q-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT60M
+DESCRIPTION:Rad: Locker rollen
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-25-kraft1-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270126T191500
+DTEND:20270126T195000
+SUMMARY:Krafttraining: Schultern u. Brust
+DESCRIPTION:
+URL:trainingsplan:2027-01-25-kraft1-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT60M
+DESCRIPTION:Krafttraining: Schultern u. Brust
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-25-lauf_q-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270128T160000
+DTEND:20270128T163500
+SUMMARY:Lauf mit 6 Steigerungen
+DESCRIPTION:Locker laufen\, dann kurz flott für Technik und Schrittfrequ
+ enz.\n\n• 5 min · Ruhig anlaufen\n• 16 min · Locker · Pulszone 2\
+ n• 6× (20 s · Flott und locker\, kein Sprint / 1:10 min · Traben)\n
+ • 5 min · Auslaufen
+URL:trainingsplan:2027-01-25-lauf_q-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT60M
+DESCRIPTION:Lauf mit 6 Steigerungen
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-25-kraft2-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270129T160000
+DTEND:20270129T163500
+SUMMARY:Krafttraining: Leg Day
+DESCRIPTION:
+URL:trainingsplan:2027-01-25-kraft2-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT60M
+DESCRIPTION:Krafttraining: Leg Day
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-25-rad_lang-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270130T160000
+DTEND:20270130T170000
+SUMMARY:Rad: FatMax 3×12
+DESCRIPTION:FatMax-Bereich: hier verbrennst du pro Minute viel Fett und k
+ annst noch in ganzen Sätzen reden. 70–75 % FTP ist ein Richtwert.\n\n
+ • 10 min · Einrollen · 50–60 % FTP\n• 3× (12 min · FatMax · 7
+ 0–75 % FTP / 3 min · Locker · 50–58 % FTP)\n• 5 min · Ausrollen
+  · 45–55 % FTP
+URL:trainingsplan:2027-01-25-rad_lang-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT60M
+DESCRIPTION:Rad: FatMax 3×12
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-25-lauf_lang-j@trainingsplan
+DTSTAMP:20270101T000000Z
+SEQUENCE:1980499
+DTSTART:20270131T160000
+DTEND:20270131T174000
+SUMMARY:Rad: Lange Grundlage
+DESCRIPTION:Ruhiger Umfang baut die aerobe Basis auf\, von der alles ande
+ re lebt. Du solltest dich dabei unterhalten können.\n\n• 10 min · Ei
+ nrollen · 50–60 % FTP\n• 85 min · Grundlage\, gleichmäßig · 62
+ –72 % FTP\n• 5 min · Ausrollen · 45–55 % FTP
+URL:trainingsplan:2027-01-25-lauf_lang-j
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT60M
+DESCRIPTION:Rad: Lange Grundlage
 END:VALARM
 END:VEVENT
 END:VCALENDAR
