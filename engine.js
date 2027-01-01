@@ -54,7 +54,7 @@ const KIND = {
   l_tempo:  { sp: 'lauf', n: 'Schwellenlauf', hard: 1, why: 'Tempo, das du etwa eine Stunde halten könntest, in verdaulichen Stücken.' },
   l_vo2:    { sp: 'lauf', n: 'VO2max-Lauf', hard: 1, why: 'Kurze harte Intervalle. Gleichmäßig laufen, nicht beim ersten verballern.' },
   k_a:      { sp: 'kraft', n: 'Oberkörper', hard: .5, why: 'Drücken, Ziehen und Rumpf. Die Beine bleiben frisch für Rad und Laufen.' },
-  k_b:      { sp: 'kraft', n: 'Beine', hard: .5, why: 'Kniebeuge, Hüftstreckung, einbeinige Stabilität. Schweres Beintraining verbessert auch die Ökonomie auf Rad und Laufstrecke.' }
+  k_b:      { sp: 'kraft', n: 'Leg Day', hard: .5, why: 'Kniebeuge, Hüftstreckung, einbeinige Stabilität. Schweres Beintraining verbessert auch die Ökonomie auf Rad und Laufstrecke.' }
 };
 const KINDS_OF = { rad: ['r_lang', 'r_locker', 'r_tempo', 'r_ss', 'r_thr', 'r_vo2', 'r_test'], lauf: ['l_lang', 'l_locker', 'l_steig', 'l_huegel', 'l_tempo', 'l_vo2'], kraft: ['k_a', 'k_b'] };
 
@@ -195,12 +195,32 @@ function load(s, S) { // grob wie TSS: 100 = eine Stunde an der Schwelle
   if (s.sp === 'kraft') return Math.round(s.min * .75);
   return Math.round(flat(f.st).reduce((a, x) => a + x.s * Math.pow(x.lo == null ? 1 : (x.lo + x.hi) / 2, 2), 0) / 36);
 }
+/* ---------- Abwechslung: benannte Abläufe, in der Einheit als v gespeichert ---------- */
+const ein = (m = 10) => mk('wu', m, .50, .60, 'Einrollen'), aus = m => mk('cd', m, .45, .55, 'Ausrollen'), leicht = m => mk('off', m, .50, .58, 'Locker'), grund = m => mk('on', m, .62, .70, 'Grundlage');
+const an = m => mk('wu', m, .65, .75, 'Ruhig anlaufen'), jog = (m, t) => mk('on', m, .72, .84, t || 'Locker', { hr: EASY_RUN.hr, z: 2 }), lauf = m => mk('cd', m, .60, .72, 'Auslaufen'), trab = m => mk('off', m, .55, .70, 'Traben'), flott = (m, t) => mk('on', m, 1.0, 1.1, t || 'Flott, nicht voll', { free: 1 });
+const FM = 'FatMax-Bereich: hier verbrennst du pro Minute viel Fett und kannst noch in ganzen Sätzen reden. 70–75 % FTP ist ein Richtwert.';
+const VAR = {
+  fatmax: { n: 'FatMax 3×12', why: FM, st: () => [ein(), { x: 3, st: [mk('on', 12, .70, .75, 'FatMax'), leicht(3)] }], rest: aus },
+  fatmax_lang: { n: 'FatMax 3×15', why: FM, st: () => [ein(), { x: 3, st: [mk('on', 15, .70, .75, 'FatMax'), leicht(3)] }], rest: aus },
+  kadenz: { n: 'Trittfrequenzspiel 5×3', why: 'Runder, schneller Tritt bei wenig Druck. Ruhig sitzen bleiben, nicht hüpfen.', st: m => [ein(), { x: 5, st: [mk('on', 3, .60, .70, 'Schnell und rund treten', { cad: [100, 110] }), mk('off', 5, .60, .68, 'Normaler Tritt')] }, grund(m - 55)], rest: aus },
+  ss_pyramide: { n: 'Sweet-Spot-Pyramide 2-4-6-4-2', why: 'Knapp unter der Schwelle, rauf und wieder runter. Alle Stufen gleich stark fahren.', st: () => [ein(), ...[2, 4, 6, 4, 2].flatMap((x, i) => [mk('on', x, .88, .94, 'Sweet Spot'), ...(i < 4 ? [leicht(2)] : [])])], rest: aus },
+  over_under: { n: 'Over-Unders 3×6', why: 'Wechsel knapp unter und über der Schwelle: Du lernst, Laktat beim Weiterfahren abzubauen.', st: () => [ein(), { x: 3, st: [...[1, 2, 3].flatMap(() => [mk('on', 1.5, .88, .92, 'Drunter'), mk('on', .5, 1.03, 1.07, 'Drüber')]), leicht(3)] }], rest: aus },
+  antritte: { n: 'Grundlage mit 6 Antritten', why: 'Kurze Sprints wecken Kraft und Technik, ohne müde zu machen. Dazwischen wirklich ruhig.', st: m => [ein(), { x: 6, st: [mk('on', 1 / 6, 1.5, 2, 'Antritt'), mk('on', 8 + 5 / 6, .62, .70, 'Grundlage')] }, ...(m > 71 ? [grund(m - 69)] : [])], rest: aus },
+  steig5: { n: 'Lauf mit 5 Steigerungen', why: 'Locker laufen, dann kurz flott für Technik und Schrittfrequenz.', st: m => [an(5), jog(m - 17.5), { x: 5, st: [flott(1 / 3, 'Flott und locker, kein Sprint'), trab(7 / 6)] }], rest: lauf },
+  steig6: { n: 'Lauf mit 6 Steigerungen', why: 'Locker laufen, dann kurz flott für Technik und Schrittfrequenz.', st: m => [an(5), jog(m - 19), { x: 6, st: [flott(1 / 3, 'Flott und locker, kein Sprint'), trab(7 / 6)] }], rest: lauf },
+  crescendo: { n: 'Crescendo-Lauf', why: 'Ruhig anfangen und steigern. Der letzte Abschnitt ist zügig, aber noch kontrolliert.', st: () => [jog(15), mk('on', 10, .86, .92, 'Mittel', { hr: [.89, .94], z: 3 }), mk('on', 5, .95, 1, 'Zügig', { hr: [.94, 1], z: 4 })], rest: lauf },
+  lauf_pyramide: { n: 'Laufpyramide 30–75 s', why: 'Kurze flotte Stücke rauf und runter, dazwischen gleich lang traben.', st: m => [an(10), ...[30, 45, 60, 75, 60, 45, 30].flatMap(x => [flott(x / 60), trab(x / 60)]), jog(m - 26.5)], rest: lauf }
+};
+// Namen der Hevy-Routinen: Leg Day jede Woche, der Oberkörper-Tag wechselt im Vier-Wochen-Takt
+const OBEN = ['Oberkörper', 'Schultern u. Brust', 'Oberkörper + Arme', 'Schultern u. Brust'];
+const routine = s => s.kind === 'k_b' ? 'Leg Day' : OBEN[((Math.round(diff('2027-01-04', monday(s.d)) / 7) % 4) + 4) % 4];
 function full(s, S) { // Einheit -> Schritte, Titel
   const k = KIND[s.kind];
   if (s.extra) return { st: [], title: s.name || k.n, sub: '' };
+  if (s.v && VAR[s.v]) { const v = VAR[s.v], st = v.st(s.min), r = s.min * 60 - st.reduce((a, x) => a + (x.x || 1) * (x.x ? x.st.reduce((q, y) => q + y.s, 0) : x.s), 0); if (r >= 120) st.push(v.rest(r / 60)); return { st, sub: '', title: v.n, why: v.why }; }
   const b = k.sp === 'kraft' ? buildKraft(s.kind, s.min, s.ph || 0, s.i == null ? 0 : s.i, S) : build(s.kind, s.min, s.L || 0, S);
   const withSub = ['r_lang', 'r_test'].includes(s.kind) ? (b.sub ? `${k.n} (${b.sub})` : k.n) : `${k.n}${b.sub ? ' ' + b.sub : ''}`;
-  return { ...b, title: s.sp === 'kraft' ? `${k.n}` : withSub };
+  return { ...b, title: s.sp === 'kraft' ? routine(s) : withSub };
 }
 const indoor = (date, S) => S.bike === 'drinnen' || (S.bike === 'auto' && [10, 11, 0, 1, 2].includes(pd(date).getMonth()));
 
@@ -463,7 +483,7 @@ function match(weeks, acts) { // verändert Kopien, gibt geänderte Wochen zurü
   return ch;
 }
 
-const api = { pd, fd, add, dow, monday, diff, kw, r5, clamp, p2, DEF, withDef, firstMonday, BLOCK, KIND, KINDS_OF, TYPE, EX, SPLIT, LMAX, build, buildKraft, full, flat, secs, load, indoor, phaseOn, weekMeta, review, adapt, planWeek, muster, fenster, ausweichen, plan, stack, replace, match, sportOf, isHard, fmtMin };
+const api = { pd, fd, add, dow, monday, diff, kw, r5, clamp, p2, DEF, withDef, firstMonday, BLOCK, KIND, KINDS_OF, TYPE, EX, SPLIT, VAR, routine, LMAX, build, buildKraft, full, flat, secs, load, indoor, phaseOn, weekMeta, review, adapt, planWeek, muster, fenster, ausweichen, plan, stack, replace, match, sportOf, isHard, fmtMin };
 g.TP = Object.assign(g.TP || {}, api);
 if (typeof module !== 'undefined') module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

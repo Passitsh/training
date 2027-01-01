@@ -5,15 +5,16 @@ const T = require('./engine.js'), X = require('./export.js'), fs = require('fs')
 const dauer = s => { const m = Math.floor(s / 60), r = Math.round(s % 60); return (m ? m + 'm' : '') + (r ? r + 's' : ''); }, pz = a => `${Math.round(a[0] * 100)}-${Math.round(a[1] * 100)}%`;
 const wort = t => (t || '').replace(/\([^)]*\)/g, '').replace(/[^A-Za-zÄÖÜäöüß ,.-]/g, '').replace(/^\s*min\s+/, '').replace(/\s+/g, ' ').trim(); // ohne Ziffern, sonst liest Intervals sie als Dauer oder Ziel
 function text(s, S) {
-  const schritt = x => `- ${wort(x.t)} ${dauer(x.s)}${s.sp === 'rad' ? (x.lo == null ? '' : ' ' + pz([x.lo, x.hi])) : x.k === 'on' && x.hr ? ` ${pz(x.hr)} LTHR` : ''}`, o = [];
+  if (s.sp === 'kraft') return `- Krafttraining ${dauer(s.min * 60)} press lap`; // ein offener Schritt: läuft bis Stopp, Puls wird aufgezeichnet
+  const schritt = x => `- ${wort(x.t)} ${dauer(x.s)}${s.sp === 'rad' ? (x.lo == null ? '' : ' ' + pz([x.lo, x.hi]) + (x.cad ? ` ${x.cad[0]}-${x.cad[1]}rpm` : '')) : x.k === 'on' && x.hr ? ` ${pz(x.hr)} LTHR` : ''}`, o = [];
   for (const x of T.full(s, S).st) { if (x.x) o.push('', `${x.x}x`, ...x.st.map(schritt), ''); else o.push(schritt(x)); }
   return o.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 function wunsch(stand, heute) {
-  const S = T.withDef(stand.einstellung), ende = T.add(T.monday(heute), 20);
+  const S = T.withDef(stand.einstellung), ende = [T.add(T.monday(heute), 20), S.garminBis || '9'].sort()[0];
   return Object.values(stand.wochen).flatMap(w => w.s).map(s => ({ ...s })).filter(s => s.sp !== 'kraft' && !s.weg && !s.extra && (!s.st || (s.st === 'done' && !s.was && s.d === heute)) && s.d >= heute && (s.d >= S.since || s.test) && s.d <= ende).map(s => {
     delete s.st; // nach dem Training bleibt der Eintrag von heute unverändert stehen
-    const e = { category: 'WORKOUT', type: s.sp === 'rad' ? 'Ride' : 'Run', start_date_local: `${s.d}T${s.t}:00`, name: X.titel(s, S), description: text(s, S), moving_time: Math.round(T.secs(T.full(s, S).st)) };
+    const e = { category: 'WORKOUT', type: { rad: 'Ride', lauf: 'Run', kraft: 'WeightTraining' }[s.sp], start_date_local: `${s.d}T${s.t}:00`, name: X.titel(s, S), description: text(s, S), moving_time: s.sp === 'kraft' ? s.min * 60 : Math.round(T.secs(T.full(s, S).st)) };
     return { ...e, external_id: `tp-${s.id}-${X.hash(e)}` };
   });
 }

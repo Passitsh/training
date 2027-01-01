@@ -91,7 +91,8 @@
      "kraft": 2
     }
    }
-  ]
+  ],
+  "garminBis": "2027-01-10"
  },
  "wochen": {
   "2026-12-28": {
@@ -134,7 +135,8 @@
      "t": "18:00",
      "min": 60,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "fatmax"
     },
     {
      "id": "2027-01-04-lauf_q-j",
@@ -172,7 +174,8 @@
      "t": "18:30",
      "min": 35,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "steig5"
     },
     {
      "id": "2027-01-04-kraft2-j",
@@ -198,7 +201,8 @@
      "t": "07:00",
      "min": 75,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "kadenz"
     }
    ],
    "notes": []
@@ -234,7 +238,8 @@
      "t": "07:00",
      "min": 35,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "crescendo"
     },
     {
      "id": "2027-01-11-kraft2-j",
@@ -260,7 +265,8 @@
      "t": "07:00",
      "min": 45,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "ss_pyramide"
     },
     {
      "id": "2027-01-11-lauf_lang-j",
@@ -284,7 +290,8 @@
      "t": "07:00",
      "min": 75,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "fatmax_lang"
     }
    ],
    "notes": []
@@ -320,7 +327,8 @@
      "t": "19:45",
      "min": 35,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "lauf_pyramide"
     },
     {
      "id": "2027-01-18-kraft2-j",
@@ -346,7 +354,8 @@
      "t": "19:45",
      "min": 45,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "over_under"
     },
     {
      "id": "2027-01-18-lauf_lang-j",
@@ -370,7 +379,8 @@
      "t": "07:00",
      "min": 80,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "antritte"
     }
    ],
    "notes": []
@@ -419,7 +429,8 @@
      "t": "16:00",
      "min": 35,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "steig6"
     },
     {
      "id": "2027-01-25-kraft2-j",
@@ -445,7 +456,8 @@
      "t": "16:00",
      "min": 60,
      "lock": 1,
-     "ownT": 1
+     "ownT": 1,
+     "v": "fatmax"
     },
     {
      "id": "2027-01-25-lauf_lang-j",

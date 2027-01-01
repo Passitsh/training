@@ -2,7 +2,7 @@
 (function (g) {
 'use strict';
 const T = typeof module !== 'undefined' ? require('./engine.js') : g.TP;
-const SPORT = { rad: 'Rad', lauf: 'Lauf', kraft: 'Kraft' };
+const SPORT = { rad: 'Rad', lauf: 'Lauf', kraft: 'Krafttraining' };
 const ascii = s => s.replace(/×/g, 'x').replace(/[–—]/g, '-').replace(/…/g, '...');
 
 /* ---------- Zielwerte ---------- */
@@ -67,9 +67,10 @@ function garmin(s, S) {
   return { workoutName: ascii(f.title).slice(0, 60), description: ascii(beschreibung(s, S, true)).slice(0, 900), sportType: GS[s.sp], estimatedDurationInSecs: Math.round(s.sp === 'kraft' ? s.min * 60 : T.secs(f.st)), workoutSegments: [{ segmentOrder: 1, sportType: GS[s.sp], workoutSteps: steps }] };
 }
 function beschreibung(s, S, kurz) {
+  if (s.sp === 'kraft') return '';
   const f = T.full(s, S), k = T.KIND[s.kind], a = [];
   if (s.sp === 'kraft' && f.rir != null) a.push(`Gewicht so wählen, dass am Satzende noch ${f.rir} saubere Wiederholungen gingen.`);
-  a.push(k.why); if (!kurz) a.push('', ...zeilen(s, S).map(z => '• ' + z));
+  a.push(f.why || k.why); if (!kurz) a.push('', ...zeilen(s, S).map(z => '• ' + z));
   return a.join('\n');
 }
 const hash = o => { let h = 5381; for (const c of typeof o === 'string' ? o : JSON.stringify(o)) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
@@ -135,6 +136,7 @@ function fold(l) { const o = []; let cur = '', n = 0; for (const c of l) { const
 const zeit = (d, t) => d.replace(/-/g, '') + 'T' + t.replace(':', '') + '00';
 function ende(d, t, min) { const x = T.pd(d), [h, m] = t.split(':').map(Number); x.setHours(h, m + min, 0, 0); return { d: T.fd(x), t: `${T.p2(x.getHours())}:${T.p2(x.getMinutes())}` }; }
 function termin(s, S) { // vor 9 Uhr erinnert der Kalender am Vorabend um 21 Uhr statt mitten in der Nacht
+  if (s.sp === 'kraft' && /Arme/.test(T.routine(s))) s = { ...s, min: s.min + 15 };
   const t = s.t || '18:00', e = ende(s.d, t, s.min), [h, m] = t.split(':').map(Number);
   return { id: s.id, titel: titel(s, S), d: s.d, t, ed: e.d, et: e.t, text: beschreibung(s, S), alarm: S.remind ? (h < 9 ? 180 + h * 60 + m : S.remind) : 0 };
 }
