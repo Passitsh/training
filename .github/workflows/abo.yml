@@ -1,0 +1,27 @@
+name: Trainings-Abo
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['plan.json', '*.js', '.github/workflows/abo.yml']
+permissions:
+  contents: write
+concurrency: abo
+jobs:
+  abo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plan rechnen
+        env:
+          KALENDER: ${{ secrets.KALENDER }}
+        run: node abo.js
+      - name: Speichern
+        run: |
+          git add plan.json training.ics
+          git diff --cached --quiet && exit 0
+          git -c user.name=Trainings-Abo -c user.email=abo@users.noreply.github.com commit -qm "Plan aktualisiert"
+          git pull -q --rebase && git push -q
