@@ -15,15 +15,14 @@ function ziel(x, sp, S) {
     return { t: 'pzone', z: pzone(mid), pl: Math.round(x.lo * 100), ph: Math.round(x.hi * 100) };
   }
   if (x.k !== 'on') return null;
-  const tempo = S.pace && (x.z === 4 || (x.free && x.s >= 90));
-  if (tempo) { const v = 1000 / S.pace; return { t: 'speed', lo: v * x.lo, hi: v * x.hi }; }
-  if (x.hr) return S.lthr ? { t: 'bpm', lo: Math.round(x.hr[0] * S.lthr), hi: Math.round(x.hr[1] * S.lthr) } : { t: 'hzone', z: x.z };
-  return null;
+  if (x.lo == null || x.free && (x.s < 30 || /bergauf/.test(x.t))) return null; // 20-s-Steigerungen und Hügel nach Gefühl
+  if (S.pace) { const v = 1000 / S.pace; return { t: 'speed', lo: v * x.lo, hi: v * x.hi }; }
+  return { t: 'tempo', pl: Math.round(x.lo * 100), ph: Math.round(x.hi * 100) }; // Laufen nach Pace; die Schwellenpace steht nur in Intervals.icu
 }
 const pace = v => { const s = Math.round(1000 / v); return `${Math.floor(s / 60)}:${T.p2(s % 60)}`; };
 function zielText(x, sp, S) {
   const z = ziel(x, sp, S); if (!z) return x.free && x.s >= 90 ? 'Anstrengung 9 von 10' : '';
-  return z.t === 'watt' ? `${z.lo}–${z.hi} W` : z.t === 'pzone' ? `${z.pl}–${z.ph} % FTP` : z.t === 'speed' ? `${pace(z.hi)}–${pace(z.lo)} /km` : z.t === 'bpm' ? `Puls ${z.lo}–${z.hi}` : `Pulszone ${z.z}`;
+  return z.t === 'watt' ? `${z.lo}–${z.hi} W` : z.t === 'pzone' ? `${z.pl}–${z.ph} % FTP` : z.t === 'speed' ? `${pace(z.hi)}–${pace(z.lo)} /km` : z.t === 'tempo' ? `${z.pl}–${z.ph} % Schwellentempo` : z.t === 'bpm' ? `Puls ${z.lo}–${z.hi}` : `Pulszone ${z.z}`;
 }
 const dauer = s => s >= 60 ? (s % 60 ? `${Math.floor(s / 60)}:${T.p2(Math.round(s % 60))} min` : `${s / 60} min`) : `${Math.round(s)} s`;
 const exText = x => { const e = T.EX[x.key]; return `${x.reps ? x.reps + ' Wdh.' + (e.side ? ' je Seite' : '') : e.side ? Math.round(x.s / 2) + ' s je Seite' : x.s + ' s'}${x.kg ? `, ${String(x.kg).replace('.', ',')} kg` : ''}`; };
