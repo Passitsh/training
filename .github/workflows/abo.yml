@@ -36,3 +36,7 @@ jobs:
         env:
           INTERVALS: ${{ secrets.INTERVALS }}
         run: node intervals.js
+      - name: Rückblick
+        env:
+          INTERVALS: ${{ secrets.INTERVALS }}
+        run: node rueckblick.js
