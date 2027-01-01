@@ -9,7 +9,7 @@ function rechne(stand, texte, heute) {
   const geduldet = w => w.s.filter(s => s.duldet).map(s => s.id), trifft = s => Object.keys(T.ausweichen({ [T.monday(s.d)]: { m: T.monday(s.d), s: [s] } }, null, S, heute)).length;
   for (const m in W) for (const s of W[m].s) if (s.neu) { if (trifft(s)) s.duldet = 1; delete s.neu; }
   for (const m in W) { const alt = geduldet(W[m]).map(id => W[m].s.find(s => s.id === id)); W[m].s = W[m].s.filter(s => !s.duldet); const n = T.ausweichen({ [m]: W[m] }, null, S, heute)[m]; if (n) W[m] = n; W[m].s.push(...alt); W[m].s.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); }
-  const P = T.plan(S, W, heute, 4), m0 = T.monday(heute), ende = T.add(m0, 20), wochen = {};
+  const P = T.plan(S, W, heute, 4), m0 = T.monday(heute), ende = [T.add(m0, 20), S.kalenderBis || '9'].sort()[0], wochen = {};
   for (const m in W) if (m >= T.add(m0, -56)) wochen[m] = W[m]; // auch weiter vorn schon Festgelegtes behalten
   for (const m in P) wochen[m] = P[m];
   const l = Object.keys(wochen).sort().flatMap(m => wochen[m].s).filter(s => !s.weg && !s.extra && s.st !== 'miss' && s.d >= T.add(m0, -28) && s.d <= ende && (s.d >= S.since || s.test));
