@@ -36,3 +36,7 @@ jobs:
         env:
           INTERVALS: ${{ secrets.INTERVALS }}
         run: node intervals.js
+      - name: Prüfen
+        env:
+          INTERVALS: ${{ secrets.INTERVALS }}
+        run: node pruefen.js
