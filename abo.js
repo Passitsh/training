@@ -12,7 +12,7 @@ function rechne(stand, texte, heute) {
   const P = T.plan(S, W, heute, 4), m0 = T.monday(heute), ende = T.add(m0, 20), wochen = {};
   for (const m in W) if (m >= T.add(m0, -56) && m < m0) wochen[m] = W[m];
   for (const m in P) wochen[m] = P[m];
-  const l = Object.keys(wochen).sort().flatMap(m => wochen[m].s).filter(s => !s.weg && !s.extra && s.st !== 'miss' && s.d >= T.add(m0, -28) && s.d <= ende && s.d >= S.since);
+  const l = Object.keys(wochen).sort().flatMap(m => wochen[m].s).filter(s => !s.weg && !s.extra && s.st !== 'miss' && s.d >= T.add(m0, -28) && s.d <= ende && (s.d >= S.since || s.test));
   const ics = X.ics(l, S).replace('BEGIN:VEVENT', 'X-PUBLISHED-TTL:PT1H\r\nREFRESH-INTERVAL;VALUE=DURATION:PT1H\r\nBEGIN:VEVENT').replace(/DTSTAMP:[^\r\n]*/g, 'DTSTAMP:20270101T000000Z');
   return { stand: { einstellung: stand.einstellung, wochen }, ics, liste: l };
 }
