@@ -11,8 +11,8 @@ function abhaken(st, l, heute) {
 }
 async function los() {
   const key = (process.env.INTERVALS || '').trim(); if (!key) return; const heute = T.fd(new Date());
-  const r = await fetch(`https://intervals.icu/api/v1/athlete/0/activities?oldest=${T.add(heute, -10)}&newest=${heute}T23:59:59`, { headers: { Authorization: 'Basic ' + Buffer.from('API_KEY:' + key).toString('base64') } });
+  const r = await fetch(`https://intervals.icu/api/v1/athlete/0/activities?oldest=${T.add(heute, -60)}&newest=${heute}T23:59:59`, { headers: { Authorization: 'Basic ' + Buffer.from('API_KEY:' + key).toString('base64') } });
   if (!r.ok) throw Error('Intervals.icu antwortet mit ' + r.status + ' (Aktivitäten)'); const l = await r.json(), st = JSON.parse(fs.readFileSync('plan.json', 'utf8')), n = abhaken(st, l, heute);
-  if (n) fs.writeFileSync('plan.json', JSON.stringify(st, null, 1) + '\n'); console.log(`Aktivitäten der letzten 10 Tage lesbar: ${l.filter(a => a.type).length}, Wochen mit neuen Haken: ${n}`);
+  if (n) fs.writeFileSync('plan.json', JSON.stringify(st, null, 1) + '\n'); console.log(`Aktivitäten der letzten 60 Tage lesbar: ${l.filter(a => a.type).length}, Wochen mit neuen Haken: ${n}`);
 }
 module.exports = abhaken; if (require.main === module) los().catch(e => { console.error(e.message); process.exit(1); });
