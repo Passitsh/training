@@ -160,7 +160,7 @@
      "min": 30,
      "lock": 1,
      "ownT": 1,
-     "nochmal": 1
+     "nochmal": "p1"
     },
     {
      "id": "2027-01-04-kraft1-j",
@@ -187,7 +187,8 @@
      "min": 35,
      "lock": 1,
      "ownT": 1,
-     "v": "steig5"
+     "v": "steig5",
+     "nochmal": "p1"
     },
     {
      "id": "2027-01-04-kraft2-j",
@@ -237,7 +238,8 @@
      "min": 35,
      "lock": 1,
      "ownT": 1,
-     "v": "crescendo"
+     "v": "crescendo",
+     "nochmal": "p1"
     },
     {
      "id": "2027-01-11-kraft1-j",
@@ -341,7 +343,8 @@
      "min": 35,
      "lock": 1,
      "ownT": 1,
-     "v": "lauf_pyramide"
+     "v": "lauf_pyramide",
+     "nochmal": "p1"
     },
     {
      "id": "2027-01-18-kraft2-j",
@@ -443,7 +446,8 @@
      "min": 35,
      "lock": 1,
      "ownT": 1,
-     "v": "steig6"
+     "v": "steig6",
+     "nochmal": "p1"
     },
     {
      "id": "2027-01-25-kraft2-j",
