@@ -25,3 +25,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git -c user.name=Trainings-Abo -c user.email=abo@users.noreply.github.com commit -qm "Plan aktualisiert"
           git pull -q --rebase && git push -q
+      - name: An Intervals.icu schicken
+        env:
+          INTERVALS: ${{ secrets.INTERVALS }}
+        run: node intervals.js
