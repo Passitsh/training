@@ -242,7 +242,7 @@ function fenster(S, d) { // null = Kalender unbekannt, sonst {t: Startzeit, min,
 /* Krafttraining liegt an Uni-Tagen direkt am Termin, weil es dann ins Uni-Gym geht: gleich danach, sonst davor */
 function uniZeit(S, d, min) {
   const K = S.termine; if (!K || d < K.von || d > K.bis) return null;
-  const b = (K.d[d] || []).filter(x => x[1] !== '24:00').map(([a, z]) => [hm(a), hm(z)]).sort((x, y) => x[0] - y[0]); if (!b.length) return null;
+  const b = (K.d[d] || []).filter(x => x[1] !== '24:00' && x[0] < '21:30').map(([a, z]) => [hm(a), hm(z)]).sort((x, y) => x[0] - y[0]); if (!b.length) return null;
   const n = Math.max(...b.map(x => x[1])) + 15; if (n + min <= 1305) return mh(n);
   const v = Math.floor((b[0][0] - 35 - min) / 15) * 15; return v >= 450 ? mh(v) : null; // 35 min zum Duschen und Hingehen
 }
