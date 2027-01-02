@@ -136,7 +136,8 @@
      "min": 35,
      "lock": 1,
      "ownT": 1,
-     "frei": 1
+     "frei": 1,
+     "weg": 1
     }
    ],
    "notes": []
